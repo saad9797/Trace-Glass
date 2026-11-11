@@ -78,7 +78,7 @@ Read the [complete workflow, scope boundaries and API guide](docs/PROGRAM_WORKSP
 
 The [validation record](docs/VALIDATION.md) distinguishes local passes, mocked adapters and unverified platform/tool coverage. A complete [synthetic artifact example](docs/examples/local-demo/README.md) is included for review.
 
-The continuation adds **Race Test** and **OOB · Protocols · Comparer** views: self-hosted HTTP/DNS/SMTP callbacks with per-request correlation, HTTP/2 stream-completion races, editable browser WebSocket messages, GraphQL introspection/query editing, structured response diffs, inferred API schemas, and Markdown/HackerOne-style submission exports. Run `npm run oob:server` and `npm run demo:advanced` in separate terminals for the local fixtures. See the [advanced workflow and self-hosting instructions](docs/PROGRAM_WORKSPACES.md#continuation-oob-races-protocols-and-submission-reports).
+The continuation adds **Race Test** and **Advanced tools** views: self-hosted HTTP/DNS/SMTP callbacks with per-request correlation, HTTP/2 stream-completion races, editable browser WebSocket messages, GraphQL introspection/query editing, structured response diffs, inferred API schemas, and Markdown/HackerOne-style submission exports. Run `npm run oob:server` and `npm run demo:advanced` in separate terminals for the local fixtures. See the [advanced workflow and self-hosting instructions](docs/PROGRAM_WORKSPACES.md#continuation-oob-races-protocols-and-submission-reports).
 
 The [advanced synthetic evidence example](docs/examples/advanced-demo/README.md) includes OOB findings, a timed-out Repeater callback, race results, message artifacts, an inferred API map and submission reports. It is test evidence, not a production vulnerability report.
 

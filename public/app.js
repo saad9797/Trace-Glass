@@ -192,10 +192,53 @@ document.querySelectorAll("[data-tab]").forEach(
   (b) =>
     (b.onclick = () => {
       tab = b.dataset.tab;
+      document.body.dataset.workspace = tab;
+      const guidance = {
+        traffic: [
+          "HTTP history",
+          "Browse captured requests. Select a row to inspect it or send it to Repeater.",
+        ],
+        scripts: [
+          "JavaScript library",
+          "Review scripts collected while browsing, then search or export their source.",
+        ],
+        tech: [
+          "Technologies",
+          "Explore technologies identified from your captured traffic.",
+        ],
+        intercept: [
+          "Intercept",
+          "Pause matching browser requests to review, edit, forward or drop them.",
+        ],
+        repeater: [
+          "Repeater",
+          "Edit and resend a request. Review its response before your next test.",
+        ],
+        recon: [
+          "Recon & scope",
+          "Define your authorized scope, collect evidence and organize finding drafts.",
+        ],
+        handoff: [
+          "Handoff Package",
+          "Prepare captured evidence and context for a focused review.",
+        ],
+        race: [
+          "Race Test",
+          "Send a controlled concurrent group and compare outcomes. Requires a scoped program.",
+        ],
+        advanced: [
+          "Advanced tools",
+          "Test callbacks and protocols, compare messages or prepare submission reports.",
+        ],
+      }[tab];
+      $("workspaceHeading").textContent = guidance[0];
+      $("workspaceDescription").textContent = guidance[1];
       offset = 0;
-      document
-        .querySelectorAll("[data-tab]")
-        .forEach((x) => x.classList.toggle("active", x === b));
+      document.querySelectorAll("[data-tab]").forEach((x) => {
+        x.classList.toggle("active", x === b);
+        if (x === b) x.setAttribute("aria-current", "page");
+        else x.removeAttribute("aria-current");
+      });
       $("captureView").hidden = !["traffic", "scripts"].includes(tab);
       $("techView").hidden = tab !== "tech";
       $("interceptView").hidden = tab !== "intercept";
@@ -207,6 +250,23 @@ document.querySelectorAll("[data-tab]").forEach(
       refresh();
     }),
 );
+$("guideScope").onclick = () =>
+  document.querySelector('[data-tab="recon"]').click();
+document.querySelector(".workspaceNav").onkeydown = (event) => {
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+  const buttons = [...document.querySelectorAll(".workspaceNav [data-tab]")];
+  const index = buttons.indexOf(document.activeElement);
+  if (index < 0) return;
+  event.preventDefault();
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? buttons.length - 1
+        : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) %
+          buttons.length;
+  buttons[next].focus();
+};
 let debounce;
 for (const id of ["search", "method", "host", "status"])
   $(id).oninput = () => {

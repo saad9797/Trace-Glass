@@ -1,5 +1,11 @@
 # Validation record
 
+## Workspace UI validation — 2026-11-12
+
+- All 36 tests passed (0 failed/skipped); all 55 JavaScript files parsed. Release metadata/path checks passed with 192 publishable paths.
+- Existing browser integration now also checks grouped navigation, contextual headings, active-page and active-tool accessibility state, keyboard focus movement, capture-stat visibility, getting-started navigation, and no horizontal overflow at a 390px mobile viewport.
+- Desktop and mobile screenshots were visually reviewed (`test-results/advanced-race.png`, `test-results/workspace-mobile.png`, ignored local artifacts). The redesigned shell preserves existing control IDs and backend workflows. External font loading was removed in favor of local system fonts.
+
 ## Continuation validation — 2026-11-12
 
 Baseline: `fa0ef29`. The earlier record below describes the first pass; this section supersedes its feature and test totals.

@@ -111,7 +111,7 @@ Docker was not available here. For further manual coverage, run a locally bound 
 
 ## Continuation: OOB, races, protocols and submission reports
 
-The new **Race Test** and **OOB · Protocols · Comparer** navigation entries are additive. Select the intended program in each view. Its policy applies to the final target URL, method, port, browser connection and messages. OOB receiver administration is a separate explicitly owned service configuration; it never expands the program's attack scope. Existing unscoped compatibility mode does not let these new target-testing APIs bypass their required program.
+The new **Race Test** and **Advanced tools** navigation entries are additive. Select the intended program in each view. Its policy applies to the final target URL, method, port, browser connection and messages. OOB receiver administration is a separate explicitly owned service configuration; it never expands the program's attack scope. Existing unscoped compatibility mode does not let these new target-testing APIs bypass their required program.
 
 ### Local end-to-end demonstration
 
@@ -151,7 +151,7 @@ Review and allow active operations. The advanced fixture contains intentionally 
 
 ### Self-hosted OOB: generate, inject, correlate
 
-1. Open **OOB · Protocols · Comparer → Self-hosted OOB → Receiver configuration**.
+1. Open **Advanced tools → Self-hosted OOB → 1. Connect your receiver**.
 2. Use control origin `http://127.0.0.1:8091` and callback origin `http://127.0.0.1:8090`. Confirm you own/operate the receiver, then verify/save it.
 3. Enter target URL `http://127.0.0.1:8089/fetch` and generate a unique test. The tool returns an HTTP callback URL, DNS name and SMTP address for the same correlation ID. Generating one does not send a target request.
 4. In **Explicit request injection**, set URL `http://127.0.0.1:8089/fetch?url={{oob}}`, method GET and payload HTTP. Click **Send this scoped request once**. URL markers are encoded; body/header markers are replaced with the literal payload. The final request is revalidated against scope.

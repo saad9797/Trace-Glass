@@ -6,6 +6,9 @@
     </select></label
   >
   <p id="atScopeState"></p>
+  <button id="atProgramSetup" type="button" hidden>
+    Set up a scoped program
+  </button>
   <div id="atNavigation" class="programActions">
     <button data-advanced="oob">Self-hosted OOB</button
     ><button data-advanced="graphql">GraphQL editor</button
@@ -14,7 +17,7 @@
     ><button data-advanced="reports">Submission reports</button>
   </div>
   <section id="atRace" hidden>
-    <h3>Race Test</h3>
+    <h3>Request configuration</h3>
     <p>
       Separate from sequential bounded replay. HTTP/2 holds each stream's final
       byte / END_STREAM, then releases the group together. This does not
@@ -69,7 +72,7 @@
       observation, not proof of a vulnerability.
     </p>
     <details>
-      <summary>Receiver configuration</summary>
+      <summary>1. Connect your receiver</summary>
       <label
         >Control origin (HTTPS remotely, or loopback SSH forward)<input
           id="atOobControl"
@@ -83,9 +86,15 @@
         receiver; its callback destinations are authorized for this test.</label
       ><button id="atOobConfigure">Verify and save receiver</button>
     </details>
-    <label>In-scope target URL<input id="atOobTarget" type="url" /></label
+    <h4 class="stepHeading">2. Generate a callback payload</h4>
+    <label
+      >In-scope target URL<input
+        id="atOobTarget"
+        type="url"
+        placeholder="https://your-authorized-target.example" /></label
     ><button id="atOobGenerate">Generate unique test payload</button>
     <pre id="atOobPayload" class="programOutput"></pre>
+    <h4 class="stepHeading">3. Send your test and review callbacks</h4>
     <label>Generated test<select id="atOobTest"></select></label>
     <div class="programActions">
       <button id="atOobPoll">Poll callbacks</button

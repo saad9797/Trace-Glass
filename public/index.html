@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="recon.css" />
     <link rel="stylesheet" href="handoff.css" />
     <link rel="stylesheet" href="targets.css" />
+    <link rel="stylesheet" href="workspace.css" />
     <script src="/bootstrap.js"></script>
     <script defer src="app.js"></script>
     <script defer src="workbench.js"></script>
@@ -18,13 +19,32 @@
     <script defer src="targets.js"></script>
     <script defer src="advanced.js"></script>
   </head>
-  <body>
+  <body data-workspace="traffic">
+    <a class="skipLink" href="#workspaceHeading">Skip to workspace</a>
     <aside>
       <a class="brand" href="/"
         >◈ <span>traceglass<small>BROWSER OBSERVATORY</small></span></a
       >
       <div class="workspace">LOCAL WORKSPACE <span>● PRIVATE</span></div>
       <button id="newCapture" class="primary">＋ New capture</button>
+      <nav class="workspaceNav" aria-label="Workspace tools">
+        <div class="navLabel">Observe</div>
+        <button class="active" data-tab="traffic" aria-current="page">
+          HTTP history
+        </button>
+        <button data-tab="scripts">JavaScript library</button>
+        <button data-tab="tech">Technologies</button>
+        <div class="navLabel">Test</div>
+        <button data-tab="intercept">
+          Intercept <span id="queueCount" class="badge">0</span>
+        </button>
+        <button data-tab="repeater">Repeater</button>
+        <button data-tab="race">Race Test</button>
+        <button data-tab="advanced">Advanced tools</button>
+        <div class="navLabel">Organize</div>
+        <button data-tab="recon">Recon &amp; scope</button>
+        <button data-tab="handoff">Handoff Package</button>
+      </nav>
       <div class="label">CAPTURE SESSIONS</div>
       <div id="sessions"></div>
       <footer>
@@ -63,19 +83,31 @@
           ><strong class="engine">Chromium <span>↗</span></strong>
         </div>
       </section>
-      <nav>
-        <button class="active" data-tab="traffic">↔ HTTP history</button
-        ><button data-tab="scripts">⌘ JavaScript library</button
-        ><button data-tab="tech">◈ Technologies</button>
-        <button data-tab="intercept">
-          ⏸ Intercept <span id="queueCount" class="badge">0</span>
-        </button>
-        <button data-tab="repeater">↻ Repeater</button>
-        <button data-tab="recon">◎ Recon</button>
-        <button data-tab="handoff">▣ Handoff Package</button>
-        <button data-tab="race">Race Test</button>
-        <button data-tab="advanced">OOB · Protocols · Comparer</button>
-      </nav>
+      <section class="workspaceIntro" aria-labelledby="workspaceHeading">
+        <div>
+          <h2 id="workspaceHeading" tabindex="-1">HTTP history</h2>
+          <p id="workspaceDescription">
+            Browse captured requests. Select a row to inspect it or send it to
+            Repeater.
+          </p>
+        </div>
+        <details class="workspaceHelp">
+          <summary>Getting started</summary>
+          <ol>
+            <li>
+              Create a program in
+              <button type="button" id="guideScope">Recon &amp; scope</button>
+              and review its scope.
+            </li>
+            <li>Start a new capture and browse your authorized target.</li>
+            <li>Select captured traffic to inspect, replay or compare.</li>
+          </ol>
+          <p>
+            Advanced tools includes OOB callbacks, GraphQL, WebSockets, Comparer
+            and submission reports.
+          </p>
+        </details>
+      </section>
       <section id="advancedView" hidden></section>
       <section id="captureView">
         <div class="toolbar">

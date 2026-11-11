@@ -389,11 +389,59 @@ test(
       await ui.locator('[data-tab="race"]').click();
       await ui.locator("#atRaceForm").waitFor();
       assert.equal(await ui.locator("#atRaceMode").inputValue(), "h2-barrier");
+      assert.equal(
+        await ui.locator("#workspaceHeading").textContent(),
+        "Race Test",
+      );
+      assert.equal(
+        await ui.locator('[data-tab="race"]').getAttribute("aria-current"),
+        "page",
+      );
+      assert.equal(await ui.locator(".stats").isVisible(), false);
+      await ui.locator('[data-tab="race"]').focus();
+      await ui.keyboard.press("ArrowDown");
+      assert.equal(
+        await ui
+          .locator('[data-tab="advanced"]')
+          .evaluate((node) => node === document.activeElement),
+        true,
+      );
       fs.mkdirSync("test-results", { recursive: true });
+      await ui.locator("#toast").waitFor({ state: "hidden" });
+      await ui.evaluate(() => window.scrollTo(0, 0));
       await ui.screenshot({
         path: "test-results/advanced-race.png",
         fullPage: true,
       });
+      await ui.setViewportSize({ width: 390, height: 844 });
+      await ui.evaluate(() => window.scrollTo(0, 0));
+      await ui.screenshot({
+        path: "test-results/workspace-mobile.png",
+        fullPage: true,
+      });
+      assert.ok(
+        await ui.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+        ),
+        "mobile workspace must not overflow horizontally",
+      );
+      await ui.locator('[data-tab="advanced"]').click();
+      await ui.locator('[data-advanced="compare"]').click();
+      assert.equal(
+        await ui
+          .locator('[data-advanced="compare"]')
+          .getAttribute("aria-pressed"),
+        "true",
+      );
+      await ui.locator('[data-tab="traffic"]').click();
+      assert.equal(await ui.locator(".stats").isVisible(), true);
+      await ui.locator(".workspaceHelp summary").click();
+      await ui.locator("#guideScope").click();
+      assert.equal(
+        await ui.locator("#workspaceHeading").textContent(),
+        "Recon & scope",
+      );
+      await ui.setViewportSize({ width: 1440, height: 1000 });
       assert.deepEqual(errors, []);
       await call("tools/kill", {});
       await call(

@@ -1,5 +1,12 @@
 # Changelog
 
+## Workspace usability — 2026-11-12
+
+- Grouped sidebar navigation, contextual workspace headings and task guidance, compact capture statistics and a getting-started guide.
+- Consistent dark surfaces, readable system typography without external font requests, clear active tools, improved form spacing, OOB setup steps and scoped-program setup shortcut.
+- Responsive mobile navigation/forms, keyboard navigation and skip link, visible focus states, reduced-motion support and less intrusive notifications.
+- Browser regression coverage checks workspace switching, selected states, keyboard focus, guide navigation and mobile horizontal overflow; existing testing workflows remain intact.
+
 ## Unreleased continuation — 2026-11-12
 
 ### Added

@@ -77,11 +77,14 @@ window.renderStructuredDiff = function (container, diff) {
   }
   function show() {
     const race = tab === "race";
-    el("atTitle").textContent = race
-      ? "Race Test"
-      : "OOB, protocols and evidence review";
+    el("atTitle").textContent = race ? "Test configuration" : "Program & tools";
     el("atRace").hidden = !race;
     el("atNavigation").hidden = race;
+    document.querySelectorAll("[data-advanced]").forEach((button) => {
+      const selected = button.dataset.advanced === view;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
     for (const name of ["oob", "graphql", "websocket", "compare", "reports"])
       el("at" + name[0].toUpperCase() + name.slice(1)).hidden =
         race || view !== name;
@@ -101,6 +104,7 @@ window.renderStructuredDiff = function (container, diff) {
     ]);
     if (!id || !data.targets.some((t) => t.id === id)) id = data.active || "";
     el("atProgram").value = id;
+    el("atProgramSetup").hidden = !!id;
     el("atScopeState").textContent = data.halted
       ? "Global stop is engaged. Resume in Recon → Scope & Tools."
       : id
@@ -276,6 +280,8 @@ window.renderStructuredDiff = function (container, diff) {
     return t;
   }
   function bind() {
+    el("atProgramSetup").onclick = () =>
+      document.querySelector('[data-tab="recon"]').click();
     document.querySelectorAll("[data-advanced]").forEach(
       (b) =>
         (b.onclick = async () => {
