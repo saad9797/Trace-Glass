@@ -1,0 +1,32 @@
+{
+  "id": "b61da549-6a3a-4a0c-be0b-bd325d360e5d",
+  "created": "2026-11-11T18:50:46.885Z",
+  "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:3",
+  "request": {
+    "url": "http://127.0.0.1:50012/redeem",
+    "method": "POST",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"demo\":true}",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      {
+        "name": "content-type",
+        "value": "application/json"
+      },
+      {
+        "name": "date",
+        "value": "Wed, 11 Nov 2026 18:50:46 GMT"
+      }
+    ],
+    "text": "{\"accepted\":true,\"receivedBytes\":13,\"synthetic\":true}",
+    "size": 53,
+    "duration": 45.960199999999986,
+    "error": ""
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

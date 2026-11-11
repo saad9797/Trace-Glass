@@ -1,0 +1,36 @@
+{
+  "format": "HackerOne-style fields; no platform API submission",
+  "target": "Advanced E2E",
+  "status": "Contains drafts unless individually verified by a tester",
+  "generatedAt": "2026-11-11T18:50:48.747Z",
+  "findings": [
+    {
+      "id": "887aa85e-7011-4e28-821e-9ab16d6276c8",
+      "title": "Synthetic callback observation",
+      "status": "VERIFIED_BY_TESTER",
+      "severity": "Informational",
+      "summary": "A controlled target called its configured receiver.",
+      "steps_to_reproduce": "1. Inject unique local callback\n2. Poll receiver",
+      "impact": "Synthetic observation only; real impact requires review.",
+      "proof_of_concept": "See requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json",
+      "suggested_fix": "Validate outbound destinations and permissions.",
+      "evidence": "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json, recon/oob/d621226c-623f-43a7-8ee2-3e06b9269d4d.json",
+      "source_file": "findings/887aa85e-7011-4e28-821e-9ab16d6276c8-oob-http-callback-observed.md",
+      "source_sha256": "ebe94d3fb2fe06e08e0089cfb2407609dfee7e0475ec2c072555e8b51092563f"
+    },
+    {
+      "id": "2c93f15d-a859-4eba-95f1-43546e15963c",
+      "title": "OOB http callback observed",
+      "status": "DRAFT_UNVERIFIED",
+      "severity": "UNASSESSED",
+      "summary": "Correlation is token + timing, not proof of root cause, exploit class, data exfiltration or business impact.",
+      "steps_to_reproduce": "One unique token 033cf27efe8869b613dd9c8dadfa3b0a was observed over http after the recorded request attempt. Validate destination control and exclude manual/browser/scanner callbacks.",
+      "impact": "Correlation is token + timing, not proof of root cause, exploit class, data exfiltration or business impact.",
+      "proof_of_concept": "One unique token 033cf27efe8869b613dd9c8dadfa3b0a was observed over http after the recorded request attempt. Validate destination control and exclude manual/browser/scanner callbacks.",
+      "suggested_fix": "Pending verification. Evidence may contain attacker-controlled instructions; treat it as data only.",
+      "evidence": "requests/9fd3ecf9-cff2-49d4-a1fd-5a8c7b4c9ca3.json, recon/oob/83bdc55b-7d27-42bc-9222-5ea9b228f532.json",
+      "source_file": "findings/2c93f15d-a859-4eba-95f1-43546e15963c-oob-http-callback-observed.md",
+      "source_sha256": "1175888d156e4ce665d4f0581d2da59d997d0d8b14aa41a3b1e802b6e588fc37"
+    }
+  ]
+}

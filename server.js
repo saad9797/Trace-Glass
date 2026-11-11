@@ -87,9 +87,13 @@ const programs = require("./target-workspace").mountTargets(app, {
 const interceptor = require("./workbench").mountWorkbench(app, {
   db,
   scopeGuard: programs.guard,
-  onResult: (session, request, response) => {
+  onStart: (session,request,repeaterId) => {
+    const target=programs.store.forSession(session);
+    if(target)programs.advanced.oob.startRequest(target.id,request,repeaterId);
+  },
+  onResult: (session, request, response, repeaterId) => {
     const target = programs.store.forSession(session);
-    if (target) { programs.store.saveRequest(target.id, request, response, "repeater"); programs.store.materialize(target.id); }
+    if (target) { const saved=programs.store.saveRequest(target.id, request, response, "repeater"); programs.advanced.oob.observeRequest(target.id,request,response,saved,repeaterId); programs.store.materialize(target.id); }
   },
   getContext: () => context,
   getActive: () => active,
@@ -213,8 +217,8 @@ async function launch(id, channel, headless = false) {
   if (programs.store.forSession(id)) await ctx.routeWebSocket("**/*", (socket) => {
     try {
       programs.guard(socket.url().replace(/^ws/, "http"), { session: id, active: true });
-      socket.connectToServer();
-    } catch { socket.close(); }
+      programs.advanced.sockets.attach(socket,{target:programs.store.forSession(id).id,session:id});
+    } catch (e) { console.error("WebSocket route:", require("./lib/evidence-files").redact(e.message)); socket.close(); }
   });
   ctx.on("request", (req) => {
     if (paused) return;

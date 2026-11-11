@@ -1,0 +1,9 @@
+{
+  "connection": "49a908d0-48d9-4333-99ce-c9a8e821435c",
+  "url": "ws://127.0.0.1:50011/ws",
+  "direction": "client-to-server",
+  "created": "2026-11-11T18:50:47.447Z",
+  "sourceFrame": null,
+  "message": "[OMITTED binary]",
+  "note": "Explicit replay; server outcome is recorded if a reply arrives"
+}

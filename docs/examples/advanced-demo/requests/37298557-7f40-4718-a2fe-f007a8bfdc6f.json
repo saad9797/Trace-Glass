@@ -1,0 +1,44 @@
+{
+  "id": "37298557-7f40-4718-a2fe-f007a8bfdc6f",
+  "created": "2026-11-11T18:50:46.740Z",
+  "source": "oob:d621226c-623f-43a7-8ee2-3e06b9269d4d",
+  "request": {
+    "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+    "method": "GET",
+    "headers": {},
+    "body": "",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": [
+      {
+        "name": "content-type",
+        "value": "application/json"
+      },
+      {
+        "name": "Date",
+        "value": "Wed, 11 Nov 2026 18:50:46 GMT"
+      },
+      {
+        "name": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "name": "Keep-Alive",
+        "value": "timeout=5"
+      },
+      {
+        "name": "Content-Length",
+        "value": "15"
+      }
+    ],
+    "text": "{\"queued\":true}",
+    "size": 15,
+    "wireSize": 15,
+    "duration": 9,
+    "error": ""
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

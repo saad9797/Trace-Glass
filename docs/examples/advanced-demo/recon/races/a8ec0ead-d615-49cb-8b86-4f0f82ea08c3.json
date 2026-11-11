@@ -1,0 +1,68 @@
+{
+  "id": "a8ec0ead-d615-49cb-8b86-4f0f82ea08c3",
+  "status": "finished",
+  "created": "2026-11-11T18:50:46.796Z",
+  "mode": "h2-barrier",
+  "outcomes": [
+    {
+      "index": 0,
+      "status": 200,
+      "duration": 45.450000000000045,
+      "size": 53,
+      "error": "",
+      "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "duration": 45.628200000000106,
+      "size": 53,
+      "error": "",
+      "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "duration": 45.743000000000166,
+      "size": 53,
+      "error": "",
+      "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "duration": 45.960199999999986,
+      "size": 53,
+      "error": "",
+      "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+    }
+  ],
+  "statistics": {
+    "count": 4,
+    "minMs": 45.450000000000045,
+    "maxMs": 45.960199999999986,
+    "meanMs": 45.695350000000076,
+    "stddevMs": 0.18514979746138793,
+    "releaseSpreadMs": 0.06169999999997344,
+    "outcomeDistribution": {
+      "200:eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa": 4
+    },
+    "distinctOutcomes": 1
+  },
+  "respondedBeforeRelease": false,
+  "limitation": "HTTP/2 final-byte/END_STREAM barrier over one session. TCP packet coalescing and server-side concurrency are not guaranteed. Some servers act on headers before release.",
+  "verdict": "UNVERIFIED: outcome variance or multiple successful responses alone does not prove a race vulnerability.",
+  "url": "http://127.0.0.1:50012/redeem",
+  "requestFiles": [
+    "requests/80e22e1b-f891-4105-8071-6bd7e67f2bdd.json",
+    "requests/7564c80f-131e-41f0-881d-fb0566f44eb4.json",
+    "requests/13bdfdd6-1740-4aba-8520-c41e60637621.json",
+    "requests/b61da549-6a3a-4a0c-be0b-bd325d360e5d.json"
+  ],
+  "preparedRequests": [
+    "requests/32070b92-63e5-44a2-93a1-f4d081c3dd68.json",
+    "requests/9279628e-b507-4899-9be3-12934fbd928a.json",
+    "requests/a8385caa-ea4a-4d4e-abb5-90b925ab7540.json",
+    "requests/201c9f85-8884-4284-b0aa-a908087c1204.json"
+  ]
+}

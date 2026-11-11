@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "policy": [
+      "Authorized synthetic testing with controlled request bursts and message editing."
+    ],
+    "in": [
+      "http://127.0.0.1:50011",
+      "http://127.0.0.1:50012"
+    ],
+    "out": [
+      "http://127.0.0.1:50011/denied"
+    ]
+  },
+  "include": [
+    {
+      "raw": "http://127.0.0.1:50011",
+      "host": "127.0.0.1",
+      "wildcard": false,
+      "protocol": "http:",
+      "port": "50011",
+      "path": "/"
+    },
+    {
+      "raw": "http://127.0.0.1:50012",
+      "host": "127.0.0.1",
+      "wildcard": false,
+      "protocol": "http:",
+      "port": "50012",
+      "path": "/"
+    }
+  ],
+  "exclude": [
+    {
+      "raw": "http://127.0.0.1:50011/denied",
+      "host": "127.0.0.1",
+      "wildcard": false,
+      "protocol": "http:",
+      "port": "50011",
+      "path": "/denied"
+    }
+  ],
+  "warnings": [],
+  "reviewed": true,
+  "activeAllowed": true,
+  "readOnly": false,
+  "automationProhibited": false
+}

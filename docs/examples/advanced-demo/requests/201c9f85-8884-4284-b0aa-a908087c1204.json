@@ -1,0 +1,19 @@
+{
+  "id": "201c9f85-8884-4284-b0aa-a908087c1204",
+  "created": "2026-11-11T18:50:46.807Z",
+  "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:prepared:3",
+  "request": {
+    "url": "http://127.0.0.1:50012/redeem",
+    "method": "POST",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"demo\":true}",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 0,
+    "text": "Prepared race attempt; actual transmission is not yet confirmed"
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

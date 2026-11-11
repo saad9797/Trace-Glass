@@ -209,7 +209,7 @@ class Interceptor {
   }
 }
 
-function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal } = {}) {
+function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal, maxBody = 100 * 1024 * 1024 } = {}) {
   return new Promise((resolve, reject) => {
     const started = Date.now();
     const url = new URL(spec.url);
@@ -228,8 +228,8 @@ function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal } = {}) {
         let size = 0;
         res.on("data", (chunk) => {
           size += chunk.length;
-          if (size > 100 * 1024 * 1024) {
-            res.destroy(Error("Response exceeds the 100 MiB repeater limit."));
+          if (size > maxBody) {
+            res.destroy(Error(maxBody === 100 * 1024 * 1024 ? "Response exceeds the 100 MiB repeater limit." : "Response exceeds the configured repeater body limit."));
             return;
           }
           chunks.push(chunk);
@@ -242,15 +242,15 @@ function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal } = {}) {
             const encoding = res.headers["content-encoding"];
             if (encoding === "gzip")
               body = zlib.gunzipSync(body, {
-                maxOutputLength: 100 * 1024 * 1024,
+                maxOutputLength: maxBody,
               });
             else if (encoding === "deflate")
               body = zlib.inflateSync(body, {
-                maxOutputLength: 100 * 1024 * 1024,
+                maxOutputLength: maxBody,
               });
             else if (encoding === "br")
               body = zlib.brotliDecompressSync(body, {
-                maxOutputLength: 100 * 1024 * 1024,
+                maxOutputLength: maxBody,
               });
           } catch (e) {
             decodeError = "Could not decode body: " + e.message;
@@ -282,7 +282,7 @@ function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal } = {}) {
   });
 }
 
-function mountWorkbench(app, { db, getContext, getActive, onForward, scopeGuard, onResult }) {
+function mountWorkbench(app, { db, getContext, getActive, onForward, scopeGuard, onResult, onStart }) {
   db.exec(
     "CREATE TABLE IF NOT EXISTS repeater(id TEXT PRIMARY KEY,session TEXT,name TEXT,created TEXT,request TEXT,response TEXT); CREATE INDEX IF NOT EXISTS repeater_session ON repeater(session,created);",
   );
@@ -351,6 +351,7 @@ function mountWorkbench(app, { db, getContext, getActive, onForward, scopeGuard,
       const clientId = String(req.body.clientId || id);
       if (inflight.has(clientId))
         throw Error("This request is already in flight.");
+      onStart?.(session,{url:spec.url,method:spec.method,headers:spec.headers,body:req.body.body||"",encoding:req.body.encoding||"utf8"},id);
       const controller = new AbortController();
       inflight.set(clientId, controller);
       let response;
@@ -395,7 +396,7 @@ function mountWorkbench(app, { db, getContext, getActive, onForward, scopeGuard,
         JSON.stringify(request),
         JSON.stringify(response),
       );
-      onResult?.(session, request, response);
+      onResult?.(session, request, response, id);
       res.json({ id, session, name, created, request, response });
     } catch (e) {
       next(e);

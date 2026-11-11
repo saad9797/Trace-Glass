@@ -357,19 +357,20 @@
     );
     await inventory();
   });
-  event("pgCompare", async () =>
-    output(
-      "pgRoleResult",
-      await call(endpoint("/compare-roles"), {
+  event("pgCompare", async () => {
+      const result = await call(endpoint("/compare-roles"), {
         url: el("pgRoleUrl").value,
         roleA: el("pgRoleA").value,
         roleB: el("pgRoleB").value,
         headersA: JSON.parse(el("pgHeadersA").value),
         headersB: JSON.parse(el("pgHeadersB").value),
         expectedDenial: el("pgDenial").value,
-      }),
-    ),
-  );
+      });
+      if(window.renderStructuredDiff && result.diff) {
+        window.renderStructuredDiff(el("pgRoleResult"),result.diff);
+        const note=document.createElement("p");note.textContent=result.verdict+" Evidence: "+result.results.map(r=>r.file).join(", ");el("pgRoleResult").prepend(note);
+      } else output("pgRoleResult",result);
+  });
   event("pgBatch", async () =>
     output(
       "pgBatchResult",
@@ -412,6 +413,7 @@
     }, 250);
   };
   await targets();
+  window.addEventListener("programchanged",()=>targets().catch(()=>{}));
   await tools();
   setInterval(async () => {
     if (polling || document.hidden || tab !== "recon" || !id || !liveRuns)

@@ -2,6 +2,8 @@
 
 Research date: 2026-11-11. Decisions below are engineering judgments for this repository, not a market-share study or a claim of Burp parity. Proprietary code and assets were not inspected or copied. Sources are public vendor documentation, upstream open-source projects and first-person community discussion.
 
+Continuation status (2026-11-11): the second pass ships original self-hosted OOB, a separate HTTP/2 barrier race tester, GraphQL editing/introspection, live WebSocket message controls, a shared structured comparer, submission exports and inferred API shapes. Section 9 below is the current support/deferral record; earlier research decisions describe the first pass where not explicitly updated.
+
 ## 1. Repository baseline and architecture
 
 Before changing existing files, all 15 baseline tests passed on Windows / Node 22.19.0, including real Chromium capture, interception, Repeater, recon, handoff packages, worker cancellation and release guards. Git started clean at `32149b3`.
@@ -27,7 +29,7 @@ Extension designs expose specific recurring tasks:
 | [JWT Editor](https://github.com/PortSwigger/jwt-editor) | Inspecting and manipulating token structures | Ship offline header/claim inspection with an explicit NOT VERIFIED signature label; no cryptographic attack verdicts |
 | [Hackvertor](https://github.com/hackvertor/hackvertor) | Repeated encoding and transformations | Ship bounded offline Base64/URL/JSON operations; no arbitrary expression execution |
 | [ActiveScan++](https://github.com/PortSwigger/active-scan-plus-plus) | Supplemental contextual checks | Ship narrow header observations as candidates, not a general vulnerability scanner |
-| [Collaborator Everywhere](https://github.com/PortSwigger/collaborator-everywhere) | Surfacing blind backend interactions | Do not silently inject callbacks or use public OAST; a self-hosted correlation lifecycle remains future work |
+| [Collaborator Everywhere](https://github.com/PortSwigger/collaborator-everywhere) | Surfacing blind backend interactions | Ship explicit self-hosted callback generation/injection/correlation; no silent injection into all traffic or public OAST fallback |
 | Match & Replace / copy request scripts | Reusing edits and reproductions outside the proxy | Reuse existing request editor, add saved plain-text/JSON requests; rule-based rewriting and Python code generation remain future work |
 
 These choices are based on workflow fit and documented behavior, not a claim that these extensions are the statistically most-used ones. Param Miner, for example, performs substantial differential parameter discovery; a path wordlist is not its equivalent.
@@ -57,12 +59,12 @@ OWASP's API risks motivate object/property/function authorization, authenticatio
 | Surface | Evidence available now | Not claimed |
 | --- | --- | --- |
 | REST / multi-tenant SaaS | Method/URL/parameters, request files, labels, read-only two-role comparison | Automatic BOLA/BFLA or tenant ownership verdicts |
-| GraphQL | Existing discovered API docs/introspection and route evidence, JSON formatter | Resolver-aware authorization, batching/depth or alias attack testing |
+| GraphQL | Explicit introspection, query/variable editing and Repeater handoff; stored route evidence | Resolver-aware authorization, batching/depth or alias attack testing |
 | JWT / OAuth / SAML | Observed route signals, token structure inspection, saved messages | Signature validation, OAuth/SAML state-machine audit, key-management proof |
 | SPAs | Existing dedicated-browser capture and passive JavaScript analysis | Complete dynamic call graphs or program/data-flow analysis |
-| gRPC / WebSocket | Scope check for WebSocket connection destinations | gRPC decoder, editable WebSocket frames or message-level testing |
-| Races / request smuggling | Hypothesis and manual evidence scaffolding | Racing, raw framing, desync verification or HTTP/2 downgrade tests |
-| Cache poisoning / mass assignment / SSRF | Input and integration signals, UNVERIFIED invariants | Automated exploitation or blind interaction detection |
+| gRPC / WebSocket | Live browser WebSocket message interception/edit/replay; gRPC HTTP metadata only | gRPC decoding/editing; raw WebSocket framing tests |
+| Races / request smuggling | Dedicated HTTP/2 completion barrier / HTTP1 parallel test, variance and evidence | Guaranteed single-packet packing, raw framing, desync verdicts |
+| Cache poisoning / mass assignment / SSRF | Input/schema signals, self-hosted blind interaction observations, UNVERIFIED invariants | Automatic cache/field-permission/root-cause exploitation verdicts |
 | Takeovers | Scoped service-error patterns and imported subzy candidates | DNS ownership/claimability proof or resource registration |
 | Business logic | High-risk route hints, test-account labels, expected-denial and hypothesis notes | Inferred balances, intended state transitions or exploitability |
 
@@ -75,7 +77,7 @@ Raw HTTP framing and HTTP/2 require purpose-built transport handling; normalizin
 3. **Reviewable agent inputs:** deterministic threat model, ranked slices with concrete references, saved request pairs, timestamped hypotheses and finding scaffolds. The tool sends none of these to an AI service.
 4. **Focused manual helpers:** read-only authorization comparison, bounded replay and offline decoder. These close practical loops without pretending to implement a full scanner.
 
-All four are implemented. More extensive scanner, transport, OAST and protocol features listed above are explicitly not part of this core delivery.
+All four first-pass priorities are implemented. The continuation adds the bounded OOB, race, protocol, comparison and reporting features in section 9; broader scanners, raw transport and the explicit deferred detectors remain outside this delivery.
 
 ## 7. Scope and runtime limitations
 
@@ -97,12 +99,55 @@ All four are implemented. More extensive scanner, transport, OAST and protocol f
 | Manual replay | Repeater | Repeater | Requester/manual editor | Replay | Existing persistent Repeater + scoped saved requests |
 | Automated variants | Demo/throttled Intruder | Full Intruder | Fuzzer | Automate | 20-value sequential GET/HEAD batch + ffuf path adapter |
 | Broad active scanner | No | Yes | Yes | Plugin/workflow-dependent | No; narrow header observations + optional reviewed Nuclei HTTP template |
-| OAST | No built-in Collaborator | Collaborator | OAST add-on | Integration-dependent | Not shipped; no public OAST fallback |
+| OAST | No built-in Collaborator | Collaborator | OAST add-on | Integration-dependent | Shipped: original self-hosted HTTP/DNS/SMTP receiver, unique request correlation and finding drafts; not Interactsh wire parity |
+| Race testing | Manual / extension-dependent | Synchronized request workflows | Script/add-on-dependent | Workflow/plugin-dependent | Dedicated HTTP/2 END_STREAM barrier + HTTP/1 concurrent baseline; single TCP packet not guaranteed |
 | Context/scope | Yes | Yes | Contexts | Scope/workflows | Verbatim program policy + explicit parsed rules + guarded managed mode |
 | Authz assistance | Extensions/manual | Extensions/manual | Context users/scripts | Workflows/plugins | Read-only two-account evidence comparison; verdict manual |
-| Decoder / comparer | Yes | Yes | Encode/diff add-ons | Convert/compare workflows | New Base64/URL/JSON/JWT inspection + existing Repeater comparison |
+| Decoder / comparer | Yes | Yes | Encode/diff add-ons | Convert/compare workflows | Offline utilities plus dedicated shared status/header/JSON/text/timing comparer |
 | Persistence | Community limitations | Project files | Sessions | Projects | Existing SQLite + new per-target plain files |
 | Recon CLI orchestration | Extensions/external | Extensions/external | Automation/integrations | Workflows/plugins | Managed array-based adapters, native fallbacks, progress, diff, kill switch |
 | Agent-ready threat model | Not asserted | Not asserted | Not asserted | Not asserted | Deterministic evidence-linked Markdown + slice JSON/Markdown |
 
 Sources for the comparative columns: [PortSwigger comparison](https://portswigger.net/burp/communitydownload), [ZAP feature map](https://www.zaproxy.org/docs/burp-to-zap-feature-map/), [Caido command/features reference](https://docs.caido.io/app/reference/command_palette), plus the workflow and Replay documentation above. No claim is made about current subscription prices or full plan entitlements.
+
+## 9. Continuation: current coverage, implementation decisions and explicit deferrals
+
+### Self-hosted OOB: shipped, original minimal protocol
+
+`lib/oob-server.js` implements a small receiver rather than silently depending on a public [Interactsh](https://github.com/projectdiscovery/interactsh) deployment. It is **not Interactsh wire-compatible**. HTTP callbacks, authoritative UDP DNS questions and SMTP recipients are associated with registered 128-bit correlation IDs. A separate control endpoint uses random per-test read capabilities; these are local private correlation state, not user-supplied paid/cloud API keys. HTTP bodies, SMTP message contents and arbitrary headers are not retained. Bounded registrations expire after one hour and are in memory on the receiver; restarting it requires new test registrations.
+
+`lib/oob-workspace.js` creates distinct HTTP URLs, DNS names and SMTP addresses, injects them only into explicitly scoped target requests, watches/polls the declared owned receiver and writes `recon/oob/<id>.json`. The Repeater start/result hooks bind a token to a unique send ID before network transmission, including requests that later time out. Token reuse is rejected to avoid falsely attributing a second request to the first. Findings link the prepared request, completed response where available, correlation token and timing. A callback remains an UNVERIFIED observation: manually visited callback URLs, browser prefetches, scanners and intermediate services must be ruled out before claiming SSRF/XXE/SQLi/RCE or impact.
+
+DNS follows a narrow subset of the [DNS message format](https://www.rfc-editor.org/rfc/rfc1035): bounded uncompressed questions, A answers and zone NS/SOA/MX records, no recursion. SMTP is a non-relaying observation sink, not a full mail server; [SMTP protocol background](https://www.rfc-editor.org/rfc/rfc5321). DNS TCP/DNSSEC, SMTP STARTTLS/delivery, multi-tenant administration, persistent receiver storage, ACME/TLS termination and hardened Internet-scale deployment are not implemented. Use a reverse proxy and a controlled host; public delegation must be verified manually. The implementation and tests are complete for the documented local minimal receiver, not a claim of production Collaborator parity.
+
+### Race Test: shipped barrier, explicit packet limitation
+
+`lib/race-test.js` opens one HTTP/2 session, prepares bounded streams without their final body byte/END_STREAM, warms the connection and releases completion in one event-loop turn. It measures release spread, response min/max/mean/standard deviation, statuses, sizes and body hashes, and records if the peer responded before the barrier. Node's [HTTP/2 API](https://nodejs.org/api/http2.html) owns framing and its session socket is not a supported packet-coalescing interface. Consequently this is **an HTTP/2 end-stream barrier**, not a proven single-packet transport implementation. A separate explicit HTTP/1.1 concurrent baseline uses ordinary requests and is weaker. There is no silent downgrade.
+
+The distinction follows [PortSwigger's race-condition research](https://portswigger.net/research/smashing-the-state-machine): reducing completion jitter helps expose transient state, but application invariants and server-side overlap still need verification. Bursts are 2–10 requests, require an explicit policy acknowledgment, obey target budget/scope/method rules and stop on the global kill switch. Prepared attempts survive failures with transmission uncertainty labeled. Multiple 2xx responses or different bodies are not automatic vulnerability verdicts. Exact frame/TCP/TLS packet packing, packet-capture verification, multi-endpoint scheduling and a mature raw-framing race engine remain deferred.
+
+### Protocol support: explicit current levels
+
+| Protocol | Current level | Shipped behavior | Explicit limits |
+| --- | --- | --- | --- |
+| GraphQL over HTTP | Full request editing + explicit introspection | Query, variables, operation name, headers; POST send; open in Repeater; saved introspection/evidence | No GraphQL grammar engine, resolver-level authz scanner, subscription protocol automation or complete semantic schema proof |
+| WebSocket | Live browser message editing/interception/replay | Both directions; hold, original/edited forward, drop, text/Base64 binary replay; private byte storage and masked artifacts | Logical messages, not raw frame fragmentation/masking tests; open managed browser connection required; 64 KiB/message; no standalone arbitrary client |
+| gRPC | Not implemented | HTTP evidence may indicate a gRPC endpoint, without protocol decoding | No protobuf descriptors, HTTP/2 gRPC call editor, streaming RPC replay or gRPC scanner |
+
+GraphQL query/variable separation and schema discovery follow the [official query documentation](https://graphql.org/learn/queries/) and [introspection model](https://graphql.org/learn/introspection/). A successful POST does not establish resolver authorization; disabled introspection and GraphQL `errors` are retained as evidence. Read-only HTTP-method policy conservatively blocks POST, including introspection, until the program permits it.
+
+WebSocket interception uses the documented [Playwright WebSocketRoute](https://playwright.dev/docs/api/class-websocketroute) forwarding controls, with scope checked before connection, forwarding and replay. Client-to-server messages are treated conservatively as POST-like under read-only policy because their business semantics are unknown. Chromium local-network permission can gate loopback sockets; the test grants only the fixture origin, and product users should use the browser's normal site permission flow. See [Chrome's local-network guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access).
+
+### Comparer, reports and API inference: shipped
+
+- `lib/message-diff.js`: one engine for dedicated comparisons and authz results. It compares status, timing, case-normalized duplicate headers, bounded JSON-pointer changes and LCS-aligned text hunks. Raw HTTP, JSON messages, scoped capture IDs, Repeater IDs and saved files are supported. Sensitive output is masked; raw hashes can show differences hidden by masking.
+- `lib/finding-report.js`: review fields and individual/bulk Markdown or HackerOne-style JSON. Disk-authored `findings/*.md` drafts are included, not only database-created candidates. Source Markdown is preserved, reviews append a history section, and exported source hashes refer to the original file. Draft status remains explicit unless a tester fills the verification fields. There is no platform/API submission and no PDF dependency.
+- `lib/api-inference.js`: the first pass had parameter names and handoff inventories, **not an inferred OpenAPI-like schema**. This pass generates `recon/openapi.inferred.json` and `recon/api-map.md` from saved traffic. It normalizes numeric/UUID-like route segments, merges observed query/JSON request/response shapes and lists auth headers seen. Credential values/examples and inferred authorization requirements are omitted. It is an observed map with bounded depth/file coverage, not a contractual specification or exhaustive runtime model.
+
+### Named detection gaps: deliberately deferred
+
+- **Request smuggling detector — deferred (raw-framing gap):** the normalizing HTTP clients cannot faithfully control conflicting framing, parser boundaries or connection reuse. The HTTP/2 race barrier does not solve that transport requirement. No desync verdict is claimed.
+- **Cache-poisoning detector — deferred (shared-state/variant-validation gap):** a useful detector must prove cache-key behavior and persistence with isolated victim/control requests, avoid poisoning unrelated users, and respect program cache-testing permission. Header differences or missing security headers are not sufficient evidence. No cache-poisoning finding is generated automatically.
+- **Mass-assignment detector — deferred (field-permission/business-oracle gap):** observed JSON shapes do not establish which principal may set each property. Automatically adding fields to state-changing requests would need explicit authorization and a trustworthy state/ownership oracle. The schema and manual comparer assist a tester; they are not a detector.
+
+These are explicit scope boundaries for this continuation, not unimplemented features advertised as shipped. The local synthetic service is used because Docker was unavailable; real application semantics, public DNS delegation and Internet callback routing require additional manual verification in the operator's environment.

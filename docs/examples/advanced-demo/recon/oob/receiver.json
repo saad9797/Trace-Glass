@@ -1,0 +1,11 @@
+{
+  "controlURL": "http://127.0.0.1:50009",
+  "callbackURL": "http://127.0.0.1:50008",
+  "selfHostedConfirmed": true,
+  "domain": "oob.local.test",
+  "protocols": [
+    "http",
+    "dns",
+    "smtp"
+  ]
+}

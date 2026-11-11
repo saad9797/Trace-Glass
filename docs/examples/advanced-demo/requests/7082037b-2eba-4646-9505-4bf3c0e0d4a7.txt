@@ -1,0 +1,18 @@
+GET http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b
+{
+  "id": "7082037b-2eba-4646-9505-4bf3c0e0d4a7",
+  "created": "2026-11-11T18:50:46.723Z",
+  "source": "oob:d621226c-623f-43a7-8ee2-3e06b9269d4d",
+  "request": {
+    "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+    "method": "GET",
+    "headers": {},
+    "body": "",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 0,
+    "text": "OOB injection pending"
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

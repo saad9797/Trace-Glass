@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "target": "2e05d98d-9ebc-464a-acea-f1ba97b6e12f",
+  "counts": [
+    {
+      "kind": "endpoint",
+      "count": 5
+    },
+    {
+      "kind": "finding",
+      "count": 2
+    },
+    {
+      "kind": "websocket",
+      "count": 4
+    }
+  ],
+  "coverage": "Analysis uses latest 5,000 records; paginated API retains all indexed observations.",
+  "records": [
+    {
+      "title": "OOB http callback observed",
+      "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F033cf27efe8869b613dd9c8dadfa3b0a&delay=1500",
+      "slice": "request-parsing",
+      "attackerModel": "Authorized tester controlling the configured self-hosted receiver",
+      "evidence": "requests/9fd3ecf9-cff2-49d4-a1fd-5a8c7b4c9ca3.json, recon/oob/83bdc55b-7d27-42bc-9222-5ea9b228f532.json",
+      "invariant": "UNVERIFIED: an untrusted input must not trigger unauthorized outbound interactions",
+      "poc": "One unique token 033cf27efe8869b613dd9c8dadfa3b0a was observed over http after the recorded request attempt. Validate destination control and exclude manual/browser/scanner callbacks.",
+      "detail": "Correlation is token + timing, not proof of root cause, exploit class, data exfiltration or business impact.",
+      "severity": "UNASSESSED",
+      "file": "findings/2c93f15d-a859-4eba-95f1-43546e15963c-oob-http-callback-observed.md",
+      "status": "UNVERIFIED",
+      "kind": "finding",
+      "evidenceId": 11
+    },
+    {
+      "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F033cf27efe8869b613dd9c8dadfa3b0a&delay=1500",
+      "method": "GET",
+      "status": null,
+      "authObserved": false,
+      "params": [
+        "query.url",
+        "query.delay"
+      ],
+      "requestFile": "requests/51c1fba4-4db7-4d0d-975f-523eaf38bcdd.json",
+      "source": "repeater",
+      "observations": [
+        {
+          "requestFile": "requests/9fd3ecf9-cff2-49d4-a1fd-5a8c7b4c9ca3.json",
+          "source": "oob:83bdc55b-7d27-42bc-9222-5ea9b228f532",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/51c1fba4-4db7-4d0d-975f-523eaf38bcdd.json",
+          "source": "repeater",
+          "status": null,
+          "authObserved": false
+        }
+      ],
+      "kind": "endpoint",
+      "evidenceId": 10
+    },
+    {
+      "url": "http://127.0.0.1:50011/",
+      "method": "GET",
+      "status": 200,
+      "authObserved": false,
+      "params": [],
+      "requestFile": "requests/4c5de88f-3ced-4077-9dad-6503058743a3.json",
+      "source": "capture:1",
+      "observations": [
+        {
+          "requestFile": "requests/4c5de88f-3ced-4077-9dad-6503058743a3.json",
+          "source": "capture:1",
+          "status": 200,
+          "authObserved": false
+        }
+      ],
+      "kind": "endpoint",
+      "evidenceId": 5
+    },
+    {
+      "url": "http://127.0.0.1:50011/graphql",
+      "method": "POST",
+      "status": 200,
+      "authObserved": true,
+      "params": [
+        "body.query",
+        "body.variables",
+        "body.variables.id",
+        "body.operationName"
+      ],
+      "requestFile": "requests/b182dfca-d7c7-4343-9294-aabe804fbd1b.json",
+      "source": "graphql-query",
+      "observations": [
+        {
+          "requestFile": "requests/c7dc239a-0311-4c78-ac4f-8e71e7e80a11.json",
+          "source": "graphql-introspection",
+          "status": 200,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/b182dfca-d7c7-4343-9294-aabe804fbd1b.json",
+          "source": "graphql-query",
+          "status": 200,
+          "authObserved": true
+        }
+      ],
+      "kind": "endpoint",
+      "evidenceId": 4
+    },
+    {
+      "url": "http://127.0.0.1:50012/redeem",
+      "method": "POST",
+      "status": 200,
+      "authObserved": false,
+      "params": [
+        "body.demo"
+      ],
+      "requestFile": "requests/b61da549-6a3a-4a0c-be0b-bd325d360e5d.json",
+      "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:3",
+      "observations": [
+        {
+          "requestFile": "requests/32070b92-63e5-44a2-93a1-f4d081c3dd68.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:prepared:0",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/9279628e-b507-4899-9be3-12934fbd928a.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:prepared:1",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/a8385caa-ea4a-4d4e-abb5-90b925ab7540.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:prepared:2",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/201c9f85-8884-4284-b0aa-a908087c1204.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:prepared:3",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/80e22e1b-f891-4105-8071-6bd7e67f2bdd.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:0",
+          "status": 200,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/7564c80f-131e-41f0-881d-fb0566f44eb4.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:1",
+          "status": 200,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/13bdfdd6-1740-4aba-8520-c41e60637621.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:2",
+          "status": 200,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/b61da549-6a3a-4a0c-be0b-bd325d360e5d.json",
+          "source": "race:a8ec0ead-d615-49cb-8b86-4f0f82ea08c3:3",
+          "status": 200,
+          "authObserved": false
+        }
+      ],
+      "kind": "endpoint",
+      "evidenceId": 3
+    },
+    {
+      "title": "OOB http callback observed",
+      "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+      "slice": "request-parsing",
+      "attackerModel": "Authorized tester controlling the configured self-hosted receiver",
+      "evidence": "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json, recon/oob/d621226c-623f-43a7-8ee2-3e06b9269d4d.json",
+      "invariant": "UNVERIFIED: an untrusted input must not trigger unauthorized outbound interactions",
+      "poc": "One unique token 5e3aa45d8988b0f7644dbb64bd190f9b was observed over http after the recorded request attempt. Validate destination control and exclude manual/browser/scanner callbacks.",
+      "detail": "Correlation is token + timing, not proof of root cause, exploit class, data exfiltration or business impact.",
+      "severity": "UNASSESSED",
+      "file": "findings/887aa85e-7011-4e28-821e-9ab16d6276c8-oob-http-callback-observed.md",
+      "status": "UNVERIFIED",
+      "review": {
+        "title": "Synthetic callback observation",
+        "summary": "A controlled target called its configured receiver.",
+        "steps": "1. Inject unique local callback\n2. Poll receiver",
+        "impact": "Synthetic observation only; real impact requires review.",
+        "poc": "See requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json",
+        "suggestedFix": "Validate outbound destinations and permissions.",
+        "severity": "Informational",
+        "verified": true,
+        "reviewedAt": "2026-11-11T18:50:48.730Z"
+      },
+      "kind": "finding",
+      "evidenceId": 2
+    },
+    {
+      "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+      "method": "GET",
+      "status": 200,
+      "authObserved": false,
+      "params": [
+        "query.url"
+      ],
+      "requestFile": "requests/37298557-7f40-4718-a2fe-f007a8bfdc6f.json",
+      "source": "oob:d621226c-623f-43a7-8ee2-3e06b9269d4d",
+      "observations": [
+        {
+          "requestFile": "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json",
+          "source": "oob:d621226c-623f-43a7-8ee2-3e06b9269d4d",
+          "status": null,
+          "authObserved": false
+        },
+        {
+          "requestFile": "requests/37298557-7f40-4718-a2fe-f007a8bfdc6f.json",
+          "source": "oob:d621226c-623f-43a7-8ee2-3e06b9269d4d",
+          "status": 200,
+          "authObserved": false
+        }
+      ],
+      "kind": "endpoint",
+      "evidenceId": 1
+    }
+  ]
+}

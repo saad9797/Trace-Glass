@@ -85,6 +85,10 @@ async function refresh() {
     $("resume").hidden = !!state.active || !session;
     $("pause").textContent = state.paused ? "Resume capture" : "Pause capture";
     if (typeof refreshWorkbench === "function") await refreshWorkbench();
+    if (tab === "race" || tab === "advanced") {
+      if (typeof refreshAdvanced === "function") await refreshAdvanced();
+      return;
+    }
     if (tab === "handoff") {
       if (typeof refreshHandoff === "function") await refreshHandoff();
       return;
@@ -198,6 +202,7 @@ document.querySelectorAll("[data-tab]").forEach(
       $("repeaterView").hidden = tab !== "repeater";
       $("reconView").hidden = tab !== "recon";
       $("handoffView").hidden = tab !== "handoff";
+      $("advancedView").hidden = !["race", "advanced"].includes(tab);
       $("exportFormat").value = tab === "scripts" ? "zip" : "har";
       refresh();
     }),

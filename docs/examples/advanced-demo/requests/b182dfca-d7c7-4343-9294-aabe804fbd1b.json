@@ -1,0 +1,47 @@
+{
+  "id": "b182dfca-d7c7-4343-9294-aabe804fbd1b",
+  "created": "2026-11-11T18:50:47.000Z",
+  "source": "graphql-query",
+  "request": {
+    "url": "http://127.0.0.1:50011/graphql",
+    "method": "POST",
+    "headers": {
+      "authorization": "[REDACTED]",
+      "content-type": "application/json"
+    },
+    "body": "{\"query\":\"query Invoice($id: ID!) { invoice(id: $id) { id tenant amount } }\",\"variables\":{\"id\":77},\"operationName\":\"Invoice\"}",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": [
+      {
+        "name": "content-type",
+        "value": "application/json"
+      },
+      {
+        "name": "Date",
+        "value": "Wed, 11 Nov 2026 18:50:46 GMT"
+      },
+      {
+        "name": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "name": "Keep-Alive",
+        "value": "timeout=5"
+      },
+      {
+        "name": "Content-Length",
+        "value": "64"
+      }
+    ],
+    "text": "{\"data\":{\"invoice\":{\"id\":77,\"tenant\":\"synthetic\",\"amount\":100}}}",
+    "size": 64,
+    "wireSize": 64,
+    "duration": 1,
+    "error": ""
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

@@ -1,0 +1,5 @@
+# Synthetic advanced evidence example
+
+This is one coherent local test generation, not a finding about a production target. All listener ports are ephemeral and are closed after testing. Run the documented advanced demo for interactive use.
+
+Read scope.md, THREAT_MODEL.md and recon/active-tests.json cold. The strongest supported next review is the OOB callback: inspect its unique public correlation ID, attempted request, callback timestamp and UNVERIFIED source draft. A separate Repeater callback survives an intentionally timed-out response. Then inspect the race result and request files: multiple synthetic accepts demonstrate fixture overlap, not production impact or a guaranteed single TCP packet. GraphQL, WebSocket, inferred schema and structured submission artifacts are included. A tester-verified report here verifies synthetic reproduction only. All credentials in headers are synthetic and masked; private polling capabilities exist only in the temporary SQLite database and are not copied here.

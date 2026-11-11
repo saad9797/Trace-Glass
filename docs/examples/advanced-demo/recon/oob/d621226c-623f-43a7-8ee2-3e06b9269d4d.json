@@ -1,0 +1,44 @@
+{
+  "id": "d621226c-623f-43a7-8ee2-3e06b9269d4d",
+  "target": "2e05d98d-9ebc-464a-acea-f1ba97b6e12f",
+  "token": "5e3aa45d8988b0f7644dbb64bd190f9b",
+  "created": "2026-11-11T18:50:46.704Z",
+  "expiresAt": "2026-11-11T19:50:46.702Z",
+  "clockOffset": 0,
+  "targetURL": "http://127.0.0.1:50011/fetch",
+  "method": "GET",
+  "callbackURL": "http://127.0.0.1:50008/c/5e3aa45d8988b0f7644dbb64bd190f9b",
+  "dnsName": "5e3aa45d8988b0f7644dbb64bd190f9b.oob.local.test",
+  "smtpAddress": "5e3aa45d8988b0f7644dbb64bd190f9b@oob.local.test",
+  "status": "callback-observed",
+  "events": [
+    {
+      "id": "1",
+      "token": "5e3aa45d8988b0f7644dbb64bd190f9b",
+      "protocol": "http",
+      "observedAt": "2026-11-11T18:50:46.737Z",
+      "receivedAt": "2026-11-11T18:50:46.770Z",
+      "timingUncertain": true,
+      "peer": "127.0.0.1",
+      "query": "",
+      "correlated": true,
+      "clockOffsetMs": 0
+    }
+  ],
+  "cursor": 1,
+  "attempt": {
+    "started": "2026-11-11T18:50:46.728Z",
+    "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+    "method": "GET",
+    "requestFile": "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json",
+    "transport": "explicit-oob-injection",
+    "responseFile": "requests/37298557-7f40-4718-a2fe-f007a8bfdc6f.json",
+    "status": 200
+  },
+  "note": "Unique token correlates an observation to one attempted request. A callback is not proof of SSRF/XXE/RCE or attacker impact.",
+  "lastPolledAt": "2026-11-11T18:50:46.770Z",
+  "finding": {
+    "id": "887aa85e-7011-4e28-821e-9ab16d6276c8",
+    "file": "findings/887aa85e-7011-4e28-821e-9ab16d6276c8-oob-http-callback-observed.md"
+  }
+}

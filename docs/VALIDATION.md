@@ -1,5 +1,21 @@
 # Validation record
 
+## Continuation validation — 2026-11-12
+
+Baseline: `fa0ef29`. The earlier record below describes the first pass; this section supersedes its feature and test totals.
+
+- `npm test`: **36 passed, 0 failed, 0 skipped**, approximately 16.1 seconds. All 27 previous tests remain passing; eight new unit tests and one end-to-end test cover the continuation.
+- `npm run check`: all **55** first-party JavaScript files parsed.
+- `npm run doctor`, `npm run release:check` and `git diff --check` passed. The release gate inspected 191 publishable paths and excluded private runtime data; it is not a credential scanner.
+- Real loopback HTTP, UDP DNS and SMTP callbacks exercise the original self-hosted receiver, capability-protected polling, exact-token correlation, single-use injection, scope rejection and automatic UNVERIFIED findings. Repeater correlation survives a visible response timeout.
+- A synthetic HTTP/2 server exercises the final-byte release barrier and outcome/timing statistics. This verifies concurrent behavior, **not** a single TCP packet or a production business-logic vulnerability. HTTP/1 parallel baseline and cancellation guards are also tested.
+- GraphQL introspection, query variables, Repeater handoff, shared structured comparison, observed API inference, individual/bulk submission exports and manual review are exercised. Missing/truncated previews are unknown rather than reported equal; binary identities are tested separately.
+- Actual Chromium WebSocket messages are held, edited, forwarded and replayed, including binary data. The fixture origin receives Chromium's local-network-access permission; no global browser security bypass is used. Excluded destinations and global stop are verified.
+- The integration test cold-reads one generated target directory, follows OOB and race request references, checks schema/report artifacts and rejects leaked polling capabilities. A coherent published generation is in `docs/examples/advanced-demo/`; ephemeral fixture URLs are evidence, not live services. The Race Test UI screenshot is generated locally under ignored `test-results/`.
+- Existing local httpx/ffuf scope-gateway regression coverage remains passing. Docker/Podman were unavailable, so Juice Shop/DVWA/crAPI were not run; synthetic local fixtures cover these new workflows instead. Public DNS delegation, Internet callbacks, Linux/macOS behavior and production performance were not validated.
+
+The receiver is an intentionally minimal original implementation, not Interactsh wire-compatible. It has no durable callback store, recursive/TCP DNS or SMTP delivery/TLS. gRPC editing and the three explicitly deferred vulnerability detectors are not claimed by these results. See `FEATURE_ANALYSIS.md` and `PROGRAM_WORKSPACES.md` for limits and setup.
+
 Prepared on 2026-11-11 (user timezone: Asia/Karachi). Test artifacts carry their actual UTC timestamps independently of this record.
 
 ## Environment and baseline

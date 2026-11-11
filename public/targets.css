@@ -109,3 +109,10 @@
     padding: 12px;
   }
 }
+.programPanel > section {
+  margin-top: 18px;
+}
+main > nav {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}

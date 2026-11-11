@@ -53,6 +53,7 @@ function mountTargets(
         next(e);
       }
     });
+  const advanced = require("./advanced-workspace").mountAdvanced(app, {store,guard,isHalted:()=>halted});
   route("get", "/api/programs", () => ({
     targets: store.list(),
     active: store.active()?.id || null,
@@ -351,6 +352,7 @@ function mountTargets(
     const controller = new AbortController();
     operations.add(controller);
     const results = [];
+    const comparedResponses = [];
     try {
       for (const [label, headers] of [
         [input.roleA, input.headersA || {}],
@@ -379,6 +381,7 @@ function mountTargets(
           response,
           "role:" + label,
         );
+        comparedResponses.push({request,response});
         results.push({
           role: label,
           status: response.status,
@@ -414,6 +417,7 @@ function mountTargets(
       results,
       candidate,
       finding,
+      diff: advanced.compareMessages(comparedResponses[0],comparedResponses[1]),
       verdict:
         "UNVERIFIED; compare response semantics, ownership and intended permissions manually",
     };
@@ -501,6 +505,7 @@ function mountTargets(
   });
   route("post", "/api/tools/kill", async () => {
     halted = true;
+    advanced.kill();
     pipeline.kill();
     for (const c of operations) c.abort(Error("Global kill switch"));
     await onKill();
@@ -549,10 +554,13 @@ function mountTargets(
     pipeline,
     ready,
     guard,
+    advanced,
     get halted() {
       return halted;
     },
     shutdown: async () => {
+      halted = true;
+      await advanced.shutdown();
       pipeline.kill();
       for (const c of operations) c.abort();
       await Promise.allSettled(

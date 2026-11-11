@@ -1,0 +1,11 @@
+{
+  "id": "39bdaf02-ee7a-4e6c-bd0d-4a342041dcc0",
+  "connection": "49a908d0-48d9-4333-99ce-c9a8e821435c",
+  "url": "ws://127.0.0.1:50011/ws",
+  "direction": "server-to-client",
+  "created": "2026-11-11T18:50:47.434Z",
+  "binary": false,
+  "length": 20,
+  "message": "server:held-original",
+  "status": "forwarded"
+}

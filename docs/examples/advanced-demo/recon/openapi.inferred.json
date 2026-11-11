@@ -1,0 +1,282 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Advanced E2E observed API",
+    "version": "observed-1",
+    "description": "Inferred from bounded saved traffic, not a supplied contract. No credential values or examples. Auth headers indicate presence, not enforcement. Shapes and inferred path IDs require review."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:50011"
+    },
+    {
+      "url": "http://127.0.0.1:50012"
+    }
+  ],
+  "paths": {
+    "/fetch": {
+      "get": {
+        "summary": "Observed GET /fetch",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "delay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response; authorization semantics unverified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "queued": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "queued"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Observed response; authorization semantics unverified"
+          }
+        },
+        "x-observed-auth-headers": [],
+        "x-evidence": [
+          "requests/51c1fba4-4db7-4d0d-975f-523eaf38bcdd.json",
+          "requests/9fd3ecf9-cff2-49d4-a1fd-5a8c7b4c9ca3.json",
+          "requests/37298557-7f40-4718-a2fe-f007a8bfdc6f.json",
+          "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json"
+        ],
+        "x-observation-count": 4
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Observed GET /",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Observed response; authorization semantics unverified"
+          }
+        },
+        "x-observed-auth-headers": [],
+        "x-evidence": [
+          "requests/4c5de88f-3ced-4077-9dad-6503058743a3.json"
+        ],
+        "x-observation-count": 1
+      }
+    },
+    "/graphql": {
+      "post": {
+        "summary": "Observed POST /graphql",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Observed response; authorization semantics unverified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "invoice": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "tenant": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "tenant",
+                            "amount"
+                          ]
+                        },
+                        "__schema": {
+                          "type": "object",
+                          "properties": {
+                            "queryType": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ]
+                            },
+                            "types": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {},
+                                  "name": {},
+                                  "fields": {}
+                                },
+                                "required": [
+                                  "kind",
+                                  "name",
+                                  "fields"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "queryType",
+                            "types"
+                          ]
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-observed-auth-headers": [
+          "authorization"
+        ],
+        "x-evidence": [
+          "requests/b182dfca-d7c7-4343-9294-aabe804fbd1b.json",
+          "requests/c7dc239a-0311-4c78-ac4f-8e71e7e80a11.json"
+        ],
+        "x-observation-count": 2,
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": []
+                  },
+                  "operationName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/redeem": {
+      "post": {
+        "summary": "Observed POST /redeem",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Observed response; authorization semantics unverified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepted": {
+                      "type": "boolean"
+                    },
+                    "receivedBytes": {
+                      "type": "integer"
+                    },
+                    "synthetic": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "accepted",
+                    "receivedBytes",
+                    "synthetic"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Observed response; authorization semantics unverified"
+          }
+        },
+        "x-observed-auth-headers": [],
+        "x-evidence": [
+          "requests/b61da549-6a3a-4a0c-be0b-bd325d360e5d.json",
+          "requests/201c9f85-8884-4284-b0aa-a908087c1204.json",
+          "requests/80e22e1b-f891-4105-8071-6bd7e67f2bdd.json",
+          "requests/7564c80f-131e-41f0-881d-fb0566f44eb4.json",
+          "requests/13bdfdd6-1740-4aba-8520-c41e60637621.json"
+        ],
+        "x-observation-count": 5,
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "demo": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "demo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-coverage": {
+    "savedMessagesAnalyzed": 12,
+    "maxMessages": 1000,
+    "maxDepth": 4,
+    "maxProperties": 50,
+    "notes": "Latest 1,000 endpoints; at most five recent saved observations per endpoint and 1,000 unique files. Omitted/binary bodies and unobserved variants are unknown. Required fields are only an intersection of observed object shapes, not a contractual guarantee."
+  }
+}

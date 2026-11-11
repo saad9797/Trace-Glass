@@ -1,0 +1,31 @@
+GET http://127.0.0.1:50011/
+{
+  "id": "4c5de88f-3ced-4077-9dad-6503058743a3",
+  "created": "2026-11-11T18:50:47.294Z",
+  "source": "capture:1",
+  "request": {
+    "url": "http://127.0.0.1:50011/",
+    "method": "GET",
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "upgrade-insecure-requests": "1",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"HeadlessChrome\";v=\"158\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\""
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "409",
+      "content-type": "text/html",
+      "date": "Wed, 11 Nov 2026 18:50:47 GMT",
+      "keep-alive": "timeout=5"
+    },
+    "text": "<!doctype html><html><title>Advanced local fixture</title><h1>Synthetic advanced target</h1><p>Only local demo data. Race and GraphQL routes are transport fixtures, not production implementations.</p><script>window.messages=[];window.socket=new WebSocket(\"ws://\"+location.host+\"/ws\");window.socket.onmessage=e=>window.messages.push(e.data);window.opened=new Promise(r=>window.socket.onopen=r);</script></html>"
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

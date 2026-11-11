@@ -1,0 +1,9 @@
+{
+  "connection": "49a908d0-48d9-4333-99ce-c9a8e821435c",
+  "url": "ws://127.0.0.1:50011/ws",
+  "direction": "client-to-server",
+  "created": "2026-11-11T18:50:47.428Z",
+  "sourceFrame": "192b1472-8162-416b-abb8-c191f8d85ecc",
+  "message": "held-original",
+  "note": "Explicit replay; server outcome is recorded if a reply arrives"
+}

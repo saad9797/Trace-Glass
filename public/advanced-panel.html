@@ -1,0 +1,280 @@
+<div class="programPanel">
+  <h2 id="atTitle">OOB, protocols and evidence review</h2>
+  <label
+    >Program<select id="atProgram">
+      <option value="">Create/select a program in Recon first</option>
+    </select></label
+  >
+  <p id="atScopeState"></p>
+  <div id="atNavigation" class="programActions">
+    <button data-advanced="oob">Self-hosted OOB</button
+    ><button data-advanced="graphql">GraphQL editor</button
+    ><button data-advanced="websocket">WebSocket messages</button
+    ><button data-advanced="compare">Comparer</button
+    ><button data-advanced="reports">Submission reports</button>
+  </div>
+  <section id="atRace" hidden>
+    <h3>Race Test</h3>
+    <p>
+      Separate from sequential bounded replay. HTTP/2 holds each stream's final
+      byte / END_STREAM, then releases the group together. This does not
+      guarantee a single TCP packet or a server-side race. HTTP/1 mode is an
+      explicitly weaker concurrent baseline.
+    </p>
+    <form id="atRaceForm">
+      <label>Request URL<input id="atRaceUrl" type="url" required /></label>
+      <div class="programColumns">
+        <label
+          >Method<select id="atRaceMethod">
+            <option>POST</option>
+            <option>GET</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+          </select></label
+        ><label
+          >Mode<select id="atRaceMode">
+            <option value="h2-barrier">HTTP/2 end-stream barrier</option>
+            <option value="http1-parallel">HTTP/1.1 concurrent baseline</option>
+          </select></label
+        >
+      </div>
+      <label
+        >Headers (JSON)<textarea id="atRaceHeaders" rows="3">
+{"content-type":"application/json"}</textarea></label
+      ><label
+        >Body<textarea id="atRaceBody" rows="3">{"demo":true}</textarea>
+      </label>
+      <label
+        >Group size (2–10)<input
+          id="atRaceCount"
+          type="number"
+          min="2"
+          max="10"
+          value="5"
+      /></label>
+      <label class="programCheck"
+        ><input id="atRaceBurst" type="checkbox" required /> The written program
+        policy permits this burst and operation.</label
+      ><button type="submit">Start Race Test</button>
+    </form>
+    <div id="atRaces"></div>
+  </section>
+  <section id="atOob">
+    <h3>Self-hosted OOB callbacks</h3>
+    <p>
+      Run <code>npm run oob:server</code> on your own receiver. No public
+      Collaborator service or cloud key is used. The bundled receiver is a
+      minimal original protocol, not an Interactsh wire client. A callback is an
+      observation, not proof of a vulnerability.
+    </p>
+    <details>
+      <summary>Receiver configuration</summary>
+      <label
+        >Control origin (HTTPS remotely, or loopback SSH forward)<input
+          id="atOobControl"
+          value="http://127.0.0.1:8091" /></label
+      ><label
+        >Public HTTP callback origin<input
+          id="atOobCallback"
+          value="http://127.0.0.1:8090" /></label
+      ><label class="programCheck"
+        ><input id="atOobOwned" type="checkbox" /> I own and operate this
+        receiver; its callback destinations are authorized for this test.</label
+      ><button id="atOobConfigure">Verify and save receiver</button>
+    </details>
+    <label>In-scope target URL<input id="atOobTarget" type="url" /></label
+    ><button id="atOobGenerate">Generate unique test payload</button>
+    <pre id="atOobPayload" class="programOutput"></pre>
+    <label>Generated test<select id="atOobTest"></select></label>
+    <div class="programActions">
+      <button id="atOobPoll">Poll callbacks</button
+      ><button id="atOobWatch">Watch every 5 seconds</button
+      ><button id="atOobUnwatch">Stop watching</button
+      ><button id="atOobRepeater">
+        Insert callback into current Repeater body
+      </button>
+    </div>
+    <details>
+      <summary>Explicit request injection</summary>
+      <p>
+        Use <code>{{oob}}</code> in a target URL query value, header value, or
+        body. The final target request is scope-checked. Use a fresh token for
+        every attempt. Merely viewing/testing the callback manually can create a
+        non-vulnerability hit.
+      </p>
+      <label
+        >Target URL template<input
+          id="atOobUrl"
+          placeholder="http://127.0.0.1:8088/fetch?url={{oob}}" /></label
+      ><label
+        >Method<select id="atOobMethod">
+          <option>GET</option>
+          <option>POST</option>
+        </select></label
+      ><label
+        >Headers (JSON)<textarea id="atOobHeaders" rows="2">{}</textarea></label
+      ><label>Body template<textarea id="atOobBody" rows="3"></textarea></label
+      ><label
+        >Payload<select id="atOobType">
+          <option value="http">HTTP callback URL</option>
+          <option value="dns">Unique DNS name</option>
+          <option value="smtp">SMTP recipient</option>
+        </select></label
+      ><button id="atOobInject">Send this scoped request once</button>
+    </details>
+    <pre id="atOobEvents" class="programOutput"></pre>
+  </section>
+  <section id="atGraphql" hidden>
+    <h3>GraphQL query and variable editor</h3>
+    <p>
+      Requests are explicit POSTs. Read-only HTTP-method policies block POST
+      even for introspection. Headers can contain test-account credentials;
+      stored artifacts mask recognized secrets.
+    </p>
+    <label>Endpoint<input id="atGraphqlUrl" type="url" /></label
+    ><label
+      >Headers (JSON)<textarea id="atGraphqlHeaders" rows="2">
+{}</textarea></label
+    ><label>Operation name (optional)<input id="atGraphqlName" /></label
+    ><label
+      >Query<textarea id="atGraphqlQuery" rows="7">
+query { __typename }</textarea></label
+    ><label
+      >Variables (JSON)<textarea id="atGraphqlVariables" rows="4">{}</textarea>
+    </label>
+    <button id="atGraphqlIntrospect">Fetch introspection explicitly</button
+    ><button id="atGraphqlSend">Send query</button
+    ><button id="atGraphqlRepeater">Open query in Repeater</button
+    ><button id="atInfer">Generate inferred API map</button>
+    <pre id="atGraphqlResult" class="programOutput"></pre>
+  </section>
+  <section id="atWebsocket" hidden>
+    <h3>Live browser WebSocket interception and replay</h3>
+    <p>
+      Open an in-scope WebSocket in the dedicated capture browser. Messages are
+      limited to 64 KiB; held frames expire after 30 seconds. Client-to-server
+      messages are conservatively treated as POST-like operations under
+      read-only policy. Binary frames are editable as Base64. Forward-original
+      preserves bytes even when a preview is masked.
+    </p>
+    <button id="atWsRefresh">Refresh connections and messages</button
+    ><label>Connection<select id="atWsConnection"></select></label>
+    <div class="programActions">
+      <button id="atWsHold">Enable message interception</button
+      ><button id="atWsRelease">Disable and forward queued originals</button
+      ><button id="atWsClose">Close connection</button>
+    </div>
+    <label>Held message<select id="atWsHeld"></select></label
+    ><label>Message editor<textarea id="atWsMessage" rows="5"></textarea></label
+    ><label
+      >Encoding<select id="atWsEncoding">
+        <option value="utf8">UTF-8 text</option>
+        <option value="base64">Base64 binary</option>
+      </select></label
+    ><label
+      >Replay direction<select id="atWsDirection">
+        <option value="client-to-server">Client to server</option>
+        <option value="server-to-client">Server to browser</option>
+      </select></label
+    >
+    <div class="programActions">
+      <button id="atWsForward">Forward original</button
+      ><button id="atWsEdited">Forward edited</button
+      ><button id="atWsDrop">Drop held message</button
+      ><button id="atWsReplay">Replay editor</button>
+    </div>
+    <div id="atWsFrames"></div>
+  </section>
+  <section id="atCompare" hidden>
+    <h3>Structured message comparer</h3>
+    <p>
+      Compare pasted message objects or select capture IDs, Repeater IDs, or
+      saved request files. The same engine renders authorization comparisons.
+      Redacted fields can hide value differences; raw body hashes still
+      distinguish bytes.
+    </p>
+    <label
+      >Compare<select id="atCompareSide">
+        <option value="response">Responses</option>
+        <option value="request">Requests</option>
+      </select></label
+    >
+    <div class="programColumns">
+      <div>
+        <label
+          >Left source<select id="atCompareLeftSource">
+            <option value="paste">Paste raw HTTP / JSON</option>
+            <option value="traffic">Captured traffic ID</option>
+            <option value="repeater">Repeater result ID</option>
+            <option value="file">Saved request path</option>
+          </select></label
+        ><label>Left ID/path<input id="atCompareLeftId" /></label
+        ><label
+          >Left message<textarea id="atCompareLeft" rows="7">
+{"status":200,"headers":{"content-type":"application/json"},"text":"{\"allowed\":true}","duration":10}</textarea>
+        </label>
+      </div>
+      <div>
+        <label
+          >Right source<select id="atCompareRightSource">
+            <option value="paste">Paste raw HTTP / JSON</option>
+            <option value="traffic">Captured traffic ID</option>
+            <option value="repeater">Repeater result ID</option>
+            <option value="file">Saved request path</option>
+          </select></label
+        ><label>Right ID/path<input id="atCompareRightId" /></label
+        ><label
+          >Right message<textarea id="atCompareRight" rows="7">
+{"status":403,"headers":{"content-type":"application/json"},"text":"{\"allowed\":false}","duration":12}</textarea>
+        </label>
+      </div>
+    </div>
+    <button id="atCompareRun">Compare messages</button>
+    <div id="atCompareResult"></div>
+  </section>
+  <section id="atReports" hidden>
+    <h3>Submission-ready findings exports</h3>
+    <p>
+      Review drafts before submission. Exporting never contacts HackerOne or
+      another reporting platform. Original finding text and a source hash are
+      retained in the report.
+    </p>
+    <button id="atReportRefresh">Refresh findings</button
+    ><label>Finding<select id="atFinding"></select></label>
+    <label>Title<input id="atFindingTitle" /></label
+    ><label>Summary<textarea id="atFindingSummary" rows="3"></textarea></label
+    ><label
+      >Steps to reproduce<textarea
+        id="atFindingSteps"
+        rows="4"
+      ></textarea></label
+    ><label>Impact<textarea id="atFindingImpact" rows="3"></textarea></label
+    ><label
+      >Proof of concept<textarea id="atFindingPoc" rows="4"></textarea></label
+    ><label>Suggested fix<textarea id="atFindingFix" rows="3"></textarea></label
+    ><label
+      >Severity<select id="atFindingSeverity">
+        <option>UNASSESSED</option>
+        <option>Informational</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+      </select></label
+    ><label class="programCheck"
+      ><input id="atFindingVerified" type="checkbox" /> I manually verified the
+      reproduction, ownership, expected behavior and impact.</label
+    ><button id="atFindingSave">Save submission review</button>
+    <div class="programActions">
+      <button id="atReportOneMd">Export selected Markdown</button
+      ><button id="atReportOneJson">Export selected HackerOne-style JSON</button
+      ><button id="atReportAllMd">Export all findings Markdown</button
+      ><button id="atReportAllJson">
+        Export all findings HackerOne-style JSON
+      </button>
+    </div>
+    <pre id="atReportResult" class="programOutput"></pre>
+  </section>
+  <div id="atStatus" role="status"></div>
+</div>

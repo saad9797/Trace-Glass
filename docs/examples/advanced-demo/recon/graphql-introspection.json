@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:50011/graphql",
+  "status": 200,
+  "result": "{\"data\":{\"__schema\":{\"queryType\":{\"name\":\"Query\"},\"types\":[{\"kind\":\"OBJECT\",\"name\":\"Query\",\"fields\":[{\"name\":\"invoice\",\"args\":[{\"name\":\"id\",\"type\":{\"kind\":\"SCALAR\",\"name\":\"ID\"}}],\"type\":{\"kind\":\"OBJECT\",\"name\":\"Invoice\"}}]}]}}}",
+  "note": "Introspection may be disabled or return errors; read the actual result. Responses above workspace preview limits are not evidence of a complete schema."
+}

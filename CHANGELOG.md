@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased continuation — 2026-11-11
+
+### Added
+
+- Original self-hosted OOB receiver with separate control and callback endpoints, authoritative UDP DNS and SMTP sinks, bounded expiring registrations and per-test polling capabilities. No public OAST fallback, cloud key or automatic third-party registration.
+- Unique HTTP/DNS/SMTP payloads, explicit scoped injection and Repeater correlation, token/timestamp-linked callbacks, watch/stop controls, request evidence and automatic UNVERIFIED finding drafts.
+- Dedicated Race Test view: HTTP/2 final-byte/END_STREAM barrier and explicitly weaker HTTP/1.1 concurrent baseline, bounded bursts, prepared/completed request evidence, outcome hashes, timing statistics and cancellation. No guaranteed single-TCP-packet claim.
+- Explicit GraphQL introspection and query/variable editing with Repeater handoff; live browser WebSocket text/binary interception, edited forwarding, drop, replay and evidence logs.
+- A shared structured comparer for raw/pasted/stored requests and responses, status/headers/JSON/text/timing differences and authorization-result rendering.
+- Submission review fields, individual and bulk Markdown / HackerOne-style JSON reports, including disk-authored Markdown drafts and original-source fingerprints. No platform submission is performed.
+- Inferred OpenAPI 3.1-style inventory from saved target traffic, observed parameter/body/response shapes and auth-header presence with bounded coverage and explicit uncertainty.
+- New local advanced fixtures, OOB/DNS/SMTP/HTTP2/WebSocket tests, and extended agent-readable active-test artifacts.
+
+### Explicitly deferred
+
+- Full gRPC decoding/editing; raw-framing request smuggling; cache-poisoning detectors; mass-assignment verdicts; production-grade Interactsh wire compatibility and exact single-packet transport control. Reasons and support levels are in docs/FEATURE_ANALYSIS.md.
+
+The original implementation record below is historical; continuation capabilities supersede its older “not implemented” statements where explicitly listed above.
+
 ## Unreleased — 2026-11-11
 
 ### Added

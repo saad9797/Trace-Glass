@@ -1,0 +1,21 @@
+{
+  "id": "51c1fba4-4db7-4d0d-975f-523eaf38bcdd",
+  "created": "2026-11-11T18:50:48.666Z",
+  "source": "repeater",
+  "request": {
+    "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F033cf27efe8869b613dd9c8dadfa3b0a&delay=1500",
+    "method": "GET",
+    "headers": {},
+    "body": "",
+    "encoding": "utf8"
+  },
+  "response": {
+    "status": 0,
+    "text": "",
+    "size": 0,
+    "duration": 0,
+    "headers": [],
+    "error": "Request timed out after 1s."
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

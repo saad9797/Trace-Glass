@@ -1,0 +1,176 @@
+{
+  "oob": [
+    {
+      "id": "83bdc55b-7d27-42bc-9222-5ea9b228f532",
+      "target": "2e05d98d-9ebc-464a-acea-f1ba97b6e12f",
+      "token": "033cf27efe8869b613dd9c8dadfa3b0a",
+      "created": "2026-11-11T18:50:47.618Z",
+      "expiresAt": "2026-11-11T19:50:47.617Z",
+      "clockOffset": 0,
+      "targetURL": "http://127.0.0.1:50011/fetch",
+      "method": "GET",
+      "callbackURL": "http://127.0.0.1:50008/c/033cf27efe8869b613dd9c8dadfa3b0a",
+      "dnsName": "033cf27efe8869b613dd9c8dadfa3b0a.oob.local.test",
+      "smtpAddress": "033cf27efe8869b613dd9c8dadfa3b0a@oob.local.test",
+      "status": "callback-observed",
+      "events": [
+        {
+          "id": "2",
+          "token": "033cf27efe8869b613dd9c8dadfa3b0a",
+          "protocol": "http",
+          "observedAt": "2026-11-11T18:50:47.652Z",
+          "receivedAt": "2026-11-11T18:50:48.698Z",
+          "timingUncertain": true,
+          "peer": "127.0.0.1",
+          "query": "",
+          "correlated": true,
+          "clockOffsetMs": 0
+        }
+      ],
+      "cursor": 2,
+      "attempt": {
+        "started": "2026-11-11T18:50:47.648Z",
+        "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F033cf27efe8869b613dd9c8dadfa3b0a&delay=1500",
+        "method": "GET",
+        "requestFile": "requests/9fd3ecf9-cff2-49d4-a1fd-5a8c7b4c9ca3.json",
+        "transport": "repeater-start",
+        "repeaterId": "aa3035a6-2830-44d5-a1a5-6fdcad7735ec",
+        "responseFile": "requests/51c1fba4-4db7-4d0d-975f-523eaf38bcdd.json",
+        "status": 0
+      },
+      "note": "Unique token correlates an observation to one attempted request. A callback is not proof of SSRF/XXE/RCE or attacker impact.",
+      "lastPolledAt": "2026-11-11T18:50:48.698Z",
+      "finding": {
+        "id": "2c93f15d-a859-4eba-95f1-43546e15963c",
+        "file": "findings/2c93f15d-a859-4eba-95f1-43546e15963c-oob-http-callback-observed.md"
+      }
+    },
+    {
+      "id": "d621226c-623f-43a7-8ee2-3e06b9269d4d",
+      "target": "2e05d98d-9ebc-464a-acea-f1ba97b6e12f",
+      "token": "5e3aa45d8988b0f7644dbb64bd190f9b",
+      "created": "2026-11-11T18:50:46.704Z",
+      "expiresAt": "2026-11-11T19:50:46.702Z",
+      "clockOffset": 0,
+      "targetURL": "http://127.0.0.1:50011/fetch",
+      "method": "GET",
+      "callbackURL": "http://127.0.0.1:50008/c/5e3aa45d8988b0f7644dbb64bd190f9b",
+      "dnsName": "5e3aa45d8988b0f7644dbb64bd190f9b.oob.local.test",
+      "smtpAddress": "5e3aa45d8988b0f7644dbb64bd190f9b@oob.local.test",
+      "status": "callback-observed",
+      "events": [
+        {
+          "id": "1",
+          "token": "5e3aa45d8988b0f7644dbb64bd190f9b",
+          "protocol": "http",
+          "observedAt": "2026-11-11T18:50:46.737Z",
+          "receivedAt": "2026-11-11T18:50:46.770Z",
+          "timingUncertain": true,
+          "peer": "127.0.0.1",
+          "query": "",
+          "correlated": true,
+          "clockOffsetMs": 0
+        }
+      ],
+      "cursor": 1,
+      "attempt": {
+        "started": "2026-11-11T18:50:46.728Z",
+        "url": "http://127.0.0.1:50011/fetch?url=http%3A%2F%2F127.0.0.1%3A50008%2Fc%2F5e3aa45d8988b0f7644dbb64bd190f9b",
+        "method": "GET",
+        "requestFile": "requests/7082037b-2eba-4646-9505-4bf3c0e0d4a7.json",
+        "transport": "explicit-oob-injection",
+        "responseFile": "requests/37298557-7f40-4718-a2fe-f007a8bfdc6f.json",
+        "status": 200
+      },
+      "note": "Unique token correlates an observation to one attempted request. A callback is not proof of SSRF/XXE/RCE or attacker impact.",
+      "lastPolledAt": "2026-11-11T18:50:46.770Z",
+      "finding": {
+        "id": "887aa85e-7011-4e28-821e-9ab16d6276c8",
+        "file": "findings/887aa85e-7011-4e28-821e-9ab16d6276c8-oob-http-callback-observed.md"
+      }
+    }
+  ],
+  "race": [
+    {
+      "id": "a8ec0ead-d615-49cb-8b86-4f0f82ea08c3",
+      "created": "2026-11-11T18:50:46.796Z",
+      "status": "finished",
+      "mode": "h2-barrier",
+      "outcomes": [
+        {
+          "index": 0,
+          "status": 200,
+          "duration": 45.450000000000045,
+          "size": 53,
+          "error": "",
+          "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+        },
+        {
+          "index": 1,
+          "status": 200,
+          "duration": 45.628200000000106,
+          "size": 53,
+          "error": "",
+          "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "duration": 45.743000000000166,
+          "size": 53,
+          "error": "",
+          "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "duration": 45.960199999999986,
+          "size": 53,
+          "error": "",
+          "bodyHash": "eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa"
+        }
+      ],
+      "statistics": {
+        "count": 4,
+        "minMs": 45.450000000000045,
+        "maxMs": 45.960199999999986,
+        "meanMs": 45.695350000000076,
+        "stddevMs": 0.18514979746138793,
+        "releaseSpreadMs": 0.06169999999997344,
+        "outcomeDistribution": {
+          "200:eab51f260d568e970b6f02912f36899de21c220c1d70c95e931fc936c1fdb2fa": 4
+        },
+        "distinctOutcomes": 1
+      },
+      "respondedBeforeRelease": false,
+      "limitation": "HTTP/2 final-byte/END_STREAM barrier over one session. TCP packet coalescing and server-side concurrency are not guaranteed. Some servers act on headers before release.",
+      "verdict": "UNVERIFIED: outcome variance or multiple successful responses alone does not prove a race vulnerability.",
+      "url": "http://127.0.0.1:50012/redeem",
+      "requestFiles": [
+        "requests/80e22e1b-f891-4105-8071-6bd7e67f2bdd.json",
+        "requests/7564c80f-131e-41f0-881d-fb0566f44eb4.json",
+        "requests/13bdfdd6-1740-4aba-8520-c41e60637621.json",
+        "requests/b61da549-6a3a-4a0c-be0b-bd325d360e5d.json"
+      ],
+      "preparedRequests": [
+        "requests/32070b92-63e5-44a2-93a1-f4d081c3dd68.json",
+        "requests/9279628e-b507-4899-9be3-12934fbd928a.json",
+        "requests/a8385caa-ea4a-4d4e-abb5-90b925ab7540.json",
+        "requests/201c9f85-8884-4284-b0aa-a908087c1204.json"
+      ]
+    }
+  ],
+  "websockets": [
+    {
+      "id": "49a908d0-48d9-4333-99ce-c9a8e821435c",
+      "target": "2e05d98d-9ebc-464a-acea-f1ba97b6e12f",
+      "session": "[REDACTED]",
+      "url": "ws://127.0.0.1:50011/ws",
+      "created": "2026-11-11T18:50:47.283Z",
+      "open": false,
+      "intercept": false,
+      "count": 4
+    }
+  ],
+  "note": "All outcomes are observations. OOB token/timestamp correlation, race variance and WS responses need manual root-cause/impact verification."
+}
