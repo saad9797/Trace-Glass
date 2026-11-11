@@ -122,6 +122,8 @@ Use separate terminals from the repository directory (PowerShell may use `npm.cm
 npm start
 ```
 
+The default URL is `http://127.0.0.1:4310`. If that port is occupied, use a free port in PowerShell: `$env:PORT = '4311'; npm.cmd start`, then open `http://127.0.0.1:4311`. Startup reports the underlying listen error when a port is unavailable.
+
 ```sh
 # Terminal 2: your own local callback receiver
 npm run oob:server

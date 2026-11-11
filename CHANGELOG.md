@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased continuation — 2026-11-11
+## Unreleased continuation — 2026-11-12
 
 ### Added
 

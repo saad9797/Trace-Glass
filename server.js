@@ -617,11 +617,15 @@ app.use((err, req, res, next) => {
   console.error(err.message);
   if (!res.headersSent) res.status(400).json({ error: err.message });
 });
-const server = app.listen(port, "127.0.0.1", () =>
+const server = app.listen(port, "127.0.0.1", (error) => {
+  if (error) {
+    console.error(`Traceglass could not listen on 127.0.0.1:${port}: ${error.code || error.message}`);
+    process.exit(1);
+  }
   console.log(
     `Traceglass running at http://127.0.0.1:${server.address().port}`,
-  ),
-);
+  );
+});
 process.on("SIGINT", async () => {
   await programs.shutdown();
   for (const task of recon.running.values())
