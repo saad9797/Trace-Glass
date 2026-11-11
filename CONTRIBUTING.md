@@ -20,5 +20,7 @@ Preserve byte-level evidence and provenance, and record incomplete collector cov
 - handoff*.js: consolidated evidence, analysis workers, budgets and diffs.
 - public/: interface assets; tests/: unit and integration fixtures.
 - runtime.js / scripts/: runtime validation, diagnostics and release checks.
+- target-workspace.js / lib/: program policy, disk artifacts, scoped adapters, helper APIs and lifecycle. Read docs/PROGRAM_WORKSPACES.md before adding an active adapter; preserve explicit scope checks, array arguments, output/time budgets and cancellation.
+- tests/programs.test.js / tests/program-integration.test.js: program regressions, 100k inventory fixture, loopback browser enforcement and optional installed-tool integration.
 
 Preserve vendor/wappalyzer's license and revision attribution. Contributions are distributed under GPL-3.0-only, consistent with LICENSE. See docs/ROADMAP.md for priorities and SECURITY.md for private reporting.

@@ -47,28 +47,35 @@ function requestSpec(input) {
 }
 
 class Interceptor {
-  constructor(onForward) {
+  constructor(onForward, scopeGuard = () => ({})) {
     this.enabled = false;
     this.queue = new Map();
     this.onForward = onForward;
+    this.scopeGuard = scopeGuard;
     this.match = { method: "", url: "" };
   }
   async attach(ctx, session) {
     this.enabled = false;
     await ctx.route("**/*", async (route) => {
       const req = route.request();
+      try {
+        this.scopeGuard(req.url(), { session, method: req.method(), active: true });
+      } catch {
+        await route.abort("blockedbyclient").catch(() => {});
+        return;
+      }
       const matches = () =>
         this.enabled &&
         (!this.match.method || req.method() === this.match.method) &&
         (!this.match.url ||
           req.url().toLowerCase().includes(this.match.url.toLowerCase()));
       if (!matches()) {
-        await route.continue().catch(() => {});
+        await this.continueScoped(route, undefined, session).catch(() => route.abort().catch(() => {}));
         return;
       }
       const headers = await req.allHeaders().catch(() => req.headers());
       if (!matches()) {
-        await route.continue().catch(() => {});
+        await this.continueScoped(route, undefined, session).catch(() => route.abort().catch(() => {}));
         return;
       }
       const bytes = req.postDataBuffer() || Buffer.alloc(0);
@@ -101,6 +108,31 @@ class Interceptor {
       for (const item of this.queue.values()) item.release();
       this.queue.clear();
     });
+  }
+  async continueScoped(route, spec, session) {
+    const request = route.request();
+    const verdict = this.scopeGuard(spec?.url || request.url(), {
+      session, method: spec?.method || request.method(), headers: spec?.headers || {}, active: true,
+    });
+    if (verdict?.strict) {
+      // Fetch without automatic redirects so each browser navigation is rechecked.
+      const response = await route.fetch({ ...(spec || {}), maxRedirects: 0 });
+      if (response.status() >= 300 && response.status() < 400 && response.headers().location) {
+        const next = new URL(response.headers().location, spec?.url || request.url()).href;
+        this.scopeGuard(next, { session, method: "GET", active: true });
+        const escaped = next.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+        // Chromium routing can skip later redirect hops. Do not delegate that chain
+        // to the browser: offer a new, separately guarded navigation instead.
+        await route.fulfill({ status: 409, headers: {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; style-src 'none'; base-uri 'none'",
+          "x-traceglass-original-status": String(response.status()),
+          "x-traceglass-redirect-location": next,
+        }, body: '<h1>Managed redirect paused</h1><p>Automatic redirect chains are paused so every destination remains scope-checked.</p><p><a href="'+escaped+'">Continue to '+escaped+'</a></p>' });
+        return;
+      }
+      await route.fulfill({ response });
+    } else await route.continue(spec || {});
   }
   state() {
     return {
@@ -142,7 +174,7 @@ class Interceptor {
     try {
       if (action === "drop") await item.route.abort("blockedbyclient");
       else if (action === "forward") {
-        await item.route.continue(
+        await this.continueScoped(item.route,
           spec
             ? {
                 url: spec.url,
@@ -150,7 +182,7 @@ class Interceptor {
                 headers: spec.headers,
                 postData: spec.body,
               }
-            : {},
+            : {}, item.session,
         );
         if (spec) this.onForward(item.req, spec);
       } else throw Error("Choose forward or drop.");
@@ -250,11 +282,12 @@ function sendRequest(spec, { timeout = 30000, verifyTLS = true, signal } = {}) {
   });
 }
 
-function mountWorkbench(app, { db, getContext, getActive, onForward }) {
+function mountWorkbench(app, { db, getContext, getActive, onForward, scopeGuard, onResult }) {
   db.exec(
     "CREATE TABLE IF NOT EXISTS repeater(id TEXT PRIMARY KEY,session TEXT,name TEXT,created TEXT,request TEXT,response TEXT); CREATE INDEX IF NOT EXISTS repeater_session ON repeater(session,created);",
   );
-  const interceptor = new Interceptor(onForward);
+  const interceptor = new Interceptor(onForward, scopeGuard);
+  interceptor.cancelSends = () => { for (const c of inflight.values()) c.abort(); };
   const inflight = new Map();
   app.get("/api/intercept", (req, res) => res.json(interceptor.state()));
   app.post("/api/intercept", async (req, res, next) => {
@@ -312,6 +345,7 @@ function mountWorkbench(app, { db, getContext, getActive, onForward }) {
     try {
       const spec = requestSpec(req.body);
       const session = String(req.body.session || getActive() || "");
+      scopeGuard?.(spec.url, { session, method: spec.method, headers: spec.headers, active: true });
       if (!db.prepare("SELECT id FROM sessions WHERE id=?").get(session))
         throw Error("Select or create a capture session first.");
       const clientId = String(req.body.clientId || id);
@@ -361,6 +395,7 @@ function mountWorkbench(app, { db, getContext, getActive, onForward }) {
         JSON.stringify(request),
         JSON.stringify(response),
       );
+      onResult?.(session, request, response);
       res.json({ id, session, name, created, request, response });
     } catch (e) {
       next(e);

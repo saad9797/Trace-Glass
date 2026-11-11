@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "target": "21c7fde7-d8be-4122-babc-2b6e7a5a814b",
+  "counts": [
+    {
+      "kind": "endpoint",
+      "count": 3
+    },
+    {
+      "kind": "finding",
+      "count": 1
+    }
+  ],
+  "coverage": "Analysis uses latest 5,000 records; paginated API retains all indexed observations.",
+  "records": [
+    {
+      "title": "Synthetic tenant-invoice comparison requires review",
+      "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+      "slice": "access-control",
+      "attackerModel": "Synthetic authenticated account B in a separate tenant (ownership must be confirmed)",
+      "evidence": "requests/287afdf9-e460-401b-8c11-1cb0b79b2b27.json, requests/32798715-cc26-4921-b6e6-a6cd4de2d0bd.json",
+      "invariant": "UNVERIFIED: tenant B should not read tenant acme invoice 42",
+      "poc": "Synthetic documentation fixture only; not a live finding. Confirm ownership and intended denial, then compare the saved request pair. A 200 response alone is insufficient.",
+      "severity": "UNASSESSED",
+      "file": "findings/5e2250b0-9407-4caf-9638-75675e6860dc-synthetic-tenant-invoice-comparison-requires-review.md",
+      "status": "UNVERIFIED",
+      "kind": "finding",
+      "evidenceId": 4
+    },
+    {
+      "url": "http://127.0.0.1:8088/upload",
+      "method": "GET",
+      "authObserved": false,
+      "params": [
+        "attachment"
+      ],
+      "source": "synthetic-example",
+      "kind": "endpoint",
+      "evidenceId": 3
+    },
+    {
+      "url": "http://127.0.0.1:8088/login",
+      "method": "GET",
+      "authObserved": false,
+      "params": [],
+      "source": "synthetic-example",
+      "kind": "endpoint",
+      "evidenceId": 2
+    },
+    {
+      "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+      "method": "GET",
+      "status": 200,
+      "authObserved": true,
+      "params": [],
+      "requestFile": "requests/32798715-cc26-4921-b6e6-a6cd4de2d0bd.json",
+      "source": "synthetic-example:Other tenant B",
+      "kind": "endpoint",
+      "evidenceId": 1
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+<section class="programPanel" aria-label="Program scope and toolchain">
+  <h2>Program workspace · Scope & Tools</h2>
+  <p>
+    Policy-bound recon, saved evidence, hypotheses and finding drafts. No AI API
+    calls. Program files live under <code>data/targets/</code>.
+  </p>
+  <div class="programActions">
+    <label
+      >Program<select id="pgSelect">
+        <option value="">Create a program</option>
+      </select></label
+    >
+    <button id="pgNew">New program</button
+    ><button id="pgKill" class="danger">STOP ALL NETWORK WORK</button
+    ><button id="pgResume">Resume network work</button>
+  </div>
+  <div id="pgState" role="status"></div>
+  <details id="pgScope" open>
+    <summary>Scope policy, interpretation and request limits</summary>
+    <p>
+      Paste the complete rules. Only simple assets under “Scope-In” /
+      “Scope-Out” headings are parsed. Prose and carve-outs stay verbatim;
+      manually express narrow restrictions below. Exclusions win. A wildcard
+      includes subdomains, not the apex. URL paths match complete path segments.
+    </p>
+    <form id="pgScopeForm">
+      <label
+        >Program name<input
+          id="pgName"
+          required
+          maxlength="100"
+          placeholder="Authorized local demo"
+      /></label>
+      <label
+        >Verbatim Policy + Scope<textarea
+          id="pgPolicy"
+          rows="9"
+          required
+          placeholder="Policy&#10;Read-only testing&#10;Scope-In&#10;http://127.0.0.1:8088&#10;Scope-Out&#10;http://127.0.0.1:8088/logout"
+        ></textarea>
+      </label>
+      <div class="programColumns">
+        <label
+          >Explicit include override (one asset per line; blank uses
+          parser)<textarea id="pgInclude" rows="3"></textarea>
+        </label>
+        <label
+          >Explicit exclude override (one asset per line; blank uses
+          parser)<textarea id="pgExclude" rows="3"></textarea>
+        </label>
+      </div>
+      <div class="programActions">
+        <label
+          >Requests/sec (1–5)<input
+            id="pgRate"
+            type="number"
+            min="1"
+            max="5"
+            value="2"
+        /></label>
+        <label
+          >Workers (1–3)<input
+            id="pgThreads"
+            type="number"
+            min="1"
+            max="3"
+            value="2"
+        /></label>
+        <label
+          >Request budget (1–500)<input
+            id="pgBudget"
+            type="number"
+            min="1"
+            max="500"
+            value="100"
+        /></label>
+        <label
+          >Stage seconds (5–300)<input
+            id="pgTimeout"
+            type="number"
+            min="5"
+            max="300"
+            value="60"
+        /></label>
+      </div>
+      <label
+        >Optional local wordlist / SecLists path<input
+          id="pgWordlist"
+          placeholder="Absolute path; imported as bounded simple paths"
+      /></label>
+      <label class="programCheck"
+        ><input id="pgReviewed" type="checkbox" required /> I reviewed the
+        parsed rules and all unparsed carve-outs against the written program
+        policy.</label
+      >
+      <label class="programCheck"
+        ><input id="pgActive" type="checkbox" /> Allow active requests within
+        these rules (GET can still change state).</label
+      >
+      <button type="button" id="pgParse">Preview parsed scope</button>
+      <button class="primary" type="submit">
+        Save scope and select program
+      </button>
+    </form>
+    <pre id="pgParsed" class="programOutput"></pre>
+  </details>
+  <details>
+    <summary>Installed tool manager and executable configuration</summary>
+    <button id="pgDetect">Refresh versions</button>
+    <div id="pgTools"></div>
+    <label
+      >Executable overrides (JSON object: tool name → absolute binary
+      path)<textarea id="pgToolPaths" rows="3">{}</textarea>
+    </label>
+    <button id="pgConfigure">Save executable paths</button>
+    <p>
+      Tools are detected on PATH, in ~/go/bin, and in tools/. Missing tools have
+      install hints. Installs are manual. Only registered adapters can execute;
+      no free-form shell or argument field.
+    </p>
+  </details>
+  <h3>Scoped recon pipeline</h3>
+  <form id="pgRunForm">
+    <div class="programActions">
+      <label
+        >Start URL<input
+          id="pgUrl"
+          type="url"
+          required
+          placeholder="http://127.0.0.1:8088/"
+      /></label>
+      <label
+        >Preset<select id="pgPreset">
+          <option>Quick</option>
+          <option>Standard</option>
+          <option>Deep</option>
+        </select></label
+      >
+      <label
+        >Standalone stage<select id="pgStage">
+          <option value="">Use preset</option>
+          <option>subfinder</option>
+          <option>httpx</option>
+          <option>katana</option>
+          <option>gau</option>
+          <option>ffuf</option>
+          <option>subzy</option>
+          <option>scan</option>
+          <option>nuclei</option>
+        </select></label
+      >
+    </div>
+    <label class="programCheck"
+      ><input id="pgNative" type="checkbox" /> Use native bounded adapters
+      (supports path-restricted scopes)</label
+    >
+    <label
+      >Optional reviewed Nuclei HTTP template<input
+        id="pgTemplate"
+        placeholder="Absolute .yaml path; no code, headless, DNS, or public OOB"
+    /></label>
+    <label class="programCheck"
+      ><input id="pgTemplateReviewed" type="checkbox" /> I reviewed this
+      optional template and its HTTP destinations.</label
+    >
+    <button type="button" id="pgPreview">Dry-run preview</button>
+    <button type="submit" class="primary">Run scoped pipeline</button>
+  </form>
+  <pre id="pgPreviewOutput" class="programOutput"></pre>
+  <div id="pgRuns" aria-live="polite"></div>
+  <div class="programActions">
+    <button id="pgCollect">Snapshot selected capture + recon evidence</button
+    ><button id="pgMaterialize">Refresh threat model</button
+    ><button id="pgThreat">Read THREAT_MODEL.md</button
+    ><button id="pgSlices">Read slice priority</button>
+  </div>
+  <label
+    >Filter normalized inventory<input
+      id="pgFilter"
+      type="search"
+      placeholder="Literal URL, source or metadata substring"
+  /></label>
+  <div class="tableWrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kind</th>
+          <th>Evidence / URL</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="pgRecords"></tbody>
+    </table>
+  </div>
+  <button id="pgMore">Next inventory page</button>
+  <button id="pgExport">Export all matching inventory (JSONL)</button>
+  <pre id="pgArtifact" class="programOutput" aria-live="polite"></pre>
+  <details>
+    <summary>Hypotheses and candidate finding drafts</summary>
+    <label
+      >Hypothesis / observation<textarea id="pgNote" rows="3"></textarea>
+    </label>
+    <label
+      >Evidence reference<input
+        id="pgEvidence"
+        placeholder="requests/&lt;id&gt;.json or recon/&lt;run&gt;/raw.json"
+    /></label>
+    <button id="pgSaveNote">Save timestamped hypothesis</button
+    ><button id="pgFinding">Scaffold candidate finding</button>
+  </details>
+  <details>
+    <summary>Read-only two-account authorization comparison</summary>
+    <p>
+      Two explicit GET/HEAD requests; no automatic object-ID changes. Supply
+      test accounts and expected denial. A 2xx result remains UNVERIFIED.
+    </p>
+    <label>Request URL<input id="pgRoleUrl" type="url" /></label>
+    <div class="programColumns">
+      <label
+        >Account A label<input
+          id="pgRoleA"
+          placeholder="owner in tenant A" /></label
+      ><label
+        >Account B label<input id="pgRoleB" placeholder="unrelated tenant B"
+      /></label>
+    </div>
+    <div class="programColumns">
+      <label
+        >A headers (JSON)<textarea id="pgHeadersA" rows="3">{}</textarea></label
+      ><label
+        >B headers (JSON)<textarea id="pgHeadersB" rows="3">{}</textarea>
+      </label>
+    </div>
+    <label
+      >Expected denial / ownership invariant<input
+        id="pgDenial"
+        placeholder="Tenant B must not read tenant A's synthetic invoice"
+    /></label>
+    <button id="pgCompare">Compare authorized test accounts</button>
+    <pre id="pgRoleResult" class="programOutput"></pre>
+  </details>
+  <details>
+    <summary>
+      Bounded replay batch (GET/HEAD, at most 20 explicit values)
+    </summary>
+    <label
+      >URL template<input
+        id="pgBatchUrl"
+        placeholder="http://127.0.0.1:8088/api/items/{{payload}}"
+    /></label>
+    <label
+      >Payload values, one per line<textarea
+        id="pgBatchPayloads"
+        rows="3"
+      ></textarea>
+    </label>
+    <button id="pgBatch">Replay explicit values</button>
+    <pre id="pgBatchResult" class="programOutput"></pre>
+  </details>
+  <details>
+    <summary>Import existing subzy results (no new target requests)</summary>
+    <label>Subzy JSON array<textarea id="pgSubzy" rows="3">[]</textarea></label
+    ><button id="pgImportSubzy">Import scoped results</button>
+  </details>
+  <details>
+    <summary>Decoder / JSON / JWT inspection (offline)</summary>
+    <label
+      >Operation<select id="pgUtility">
+        <option value="json">Format JSON</option>
+        <option value="base64-encode">Base64 encode</option>
+        <option value="base64-decode">Base64 decode</option>
+        <option value="url-encode">URL encode</option>
+        <option value="url-decode">URL decode</option>
+        <option value="jwt">Inspect JWT (does not verify signature)</option>
+      </select></label
+    >
+    <label>Input<textarea id="pgUtilityInput" rows="3"></textarea></label
+    ><button id="pgConvert">Convert locally</button>
+    <pre id="pgUtilityResult" class="programOutput"></pre>
+  </details>
+</section>

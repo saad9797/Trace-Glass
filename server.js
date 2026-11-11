@@ -69,11 +69,28 @@ let active = null,
   context = null,
   paused = false;
 const pending = new Set();
+const legacyProbes = new Set();
 const requestIds = new WeakMap();
 const requestOverrides = new WeakMap();
 const run = (sql, ...args) => db.prepare(sql).run(...args);
+const programs = require("./target-workspace").mountTargets(app, {
+  db,
+  root: process.env.TRACEGLASS_TARGETS,
+  onKill: async () => {
+    for (const child of legacyProbes) require("./lib/tool-manager").terminate(child);
+    interceptor.cancelSends();
+    await interceptor.dropAll();
+    for (const task of recon.running.values()) task.controller.abort(Error("Global kill switch"));
+    if (context) await context.close();
+  },
+});
 const interceptor = require("./workbench").mountWorkbench(app, {
   db,
+  scopeGuard: programs.guard,
+  onResult: (session, request, response) => {
+    const target = programs.store.forSession(session);
+    if (target) { programs.store.saveRequest(target.id, request, response, "repeater"); programs.store.materialize(target.id); }
+  },
   getContext: () => context,
   getActive: () => active,
   onForward: (req, spec) => {
@@ -100,6 +117,11 @@ const interceptor = require("./workbench").mountWorkbench(app, {
         id,
       );
   },
+});
+app.use((req, res, next) => {
+  if (programs.halted && req.method === "POST" && ["/api/recon/import-source", "/api/recon/start", "/api/launch", "/api/httpx"].includes(req.path))
+    return res.status(400).json({ error: "Global kill switch is engaged" });
+  next();
 });
 function filter(q) {
   const clauses = ["session = ?"];
@@ -188,6 +210,12 @@ async function launch(id, channel, headless = false) {
   active = id;
   const ctx = context;
   await interceptor.attach(ctx, id);
+  if (programs.store.forSession(id)) await ctx.routeWebSocket("**/*", (socket) => {
+    try {
+      programs.guard(socket.url().replace(/^ws/, "http"), { session: id, active: true });
+      socket.connectToServer();
+    } catch { socket.close(); }
+  });
   ctx.on("request", (req) => {
     if (paused) return;
     const result = run(
@@ -281,6 +309,9 @@ async function launch(id, channel, headless = false) {
           ),
           rid,
         );
+        const target = programs.store.forSession(id);
+        if (target && require("./lib/program-scope").decision(target.scope, req.url()).allowed)
+          programs.store.saveRequest(target.id, { url: req.url(), method: req.method(), headers: await req.allHeaders(), body: req.postData() || "" }, { status: response.status(), headers, text }, "capture:" + rid);
         if (req.resourceType() === "document" || isjs)
           detect(id, new URL(req.url()).origin, {
             url: req.url(),
@@ -330,6 +361,8 @@ async function launch(id, channel, headless = false) {
   ctx.on("page", observePage);
   ctx.pages().forEach(observePage);
   ctx.on("close", () => {
+    const target = programs.store.forSession(id);
+    if (target) programs.store.materialize(target.id);
     if (context === ctx) {
       context = null;
       active = null;
@@ -355,6 +388,7 @@ app.post("/api/launch", async (req, res, next) => {
     if (url !== "about:blank" && !/^https?:\/\//i.test(url))
       throw Error("Enter an http:// or https:// URL");
     if (url !== "about:blank") new URL(url);
+    if (url !== "about:blank") programs.guard(url, { session: req.body.session, active: true });
     let id = req.body.session;
     if (id && !db.prepare("SELECT id FROM sessions WHERE id=?").get(id))
       throw Error("Unknown session");
@@ -367,6 +401,8 @@ app.post("/api/launch", async (req, res, next) => {
         new Date().toISOString(),
       );
     }
+    if (programs.store.active() && !db.prepare("SELECT target FROM program_sessions WHERE session=?").get(id))
+      programs.store.bind(id, programs.store.active().id);
     const ctx = await launch(id, req.body.browser);
     res.json({ id });
     const page = ctx.pages()[0] || (await ctx.newPage());
@@ -436,6 +472,9 @@ app.post("/api/httpx", async (req, res, next) => {
       .all(req.body.session)
       .map((r) => new URL(r.url).origin);
     if (!urls.length) throw Error("Capture a page first.");
+    for (const url of urls) programs.guard(url, { session: req.body.session, active: true, automation: true });
+    if (programs.store.forSession(req.body.session))
+      throw Error("Use the managed httpx pipeline in Scope & Tools so CLI egress is checked.");
     const bin = httpxBinary();
     const output = await new Promise((resolve, reject) => {
       const child = execFile(
@@ -451,6 +490,8 @@ app.post("/api/httpx", async (req, res, next) => {
               )
             : resolve(out),
       );
+      legacyProbes.add(child);
+      child.once("close", () => legacyProbes.delete(child));
       child.stdin.end([...new Set(urls)].join("\n"));
     });
     let count = 0;
@@ -564,7 +605,9 @@ app.get("/api/export", (req, res) => {
       })),
     );
 });
-const recon = require("./recon").mountRecon(app, { db, W });
+const recon = require("./recon").mountRecon(app, { db, W, scopeGuard: programs.guard,
+  programForSession: (session) => programs.store.forSession(session)?.id,
+  scopePolicy: (id) => programs.store.get(id).scope });
 const handoff = require("./handoff").mountHandoff(app, { db });
 app.use((err, req, res, next) => {
   console.error(err.message);
@@ -576,6 +619,7 @@ const server = app.listen(port, "127.0.0.1", () =>
   ),
 );
 process.on("SIGINT", async () => {
+  await programs.shutdown();
   for (const task of recon.running.values())
     task.controller.abort(Error("Server shutting down"));
   await Promise.allSettled([...recon.running.values()].map((t) => t.promise));
@@ -595,4 +639,5 @@ module.exports = {
   interceptor,
   recon,
   handoff,
+  programs,
 };

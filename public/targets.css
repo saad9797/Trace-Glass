@@ -1,0 +1,111 @@
+.programPanel {
+  padding: 22px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line, #334155);
+  border-radius: 12px;
+  background: var(--panel, #111827);
+}
+.programPanel h2,
+.programPanel h3 {
+  margin: 12px 0;
+}
+.programPanel p {
+  max-width: 110ch;
+  line-height: 1.6;
+  color: var(--muted, #a7b6ca);
+}
+.programPanel details {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--line, #334155);
+  border-radius: 8px;
+}
+.programPanel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.programPanel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  flex: 1;
+}
+.programPanel input,
+.programPanel textarea,
+.programPanel select {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 120px;
+}
+.programPanel textarea {
+  font-family: monospace;
+  resize: vertical;
+}
+.programPanel .programCheck {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.programPanel .programCheck input {
+  width: auto;
+  min-width: 0;
+}
+.programActions {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.programActions button {
+  margin: 12px 0;
+}
+.programColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.programOutput {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow: auto;
+  padding: 14px;
+  background: var(--bg, #090f1d);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.programOutput:empty {
+  display: none;
+}
+#pgState {
+  margin: 12px 0;
+  color: var(--muted, #b1c6db);
+}
+#programWarning {
+  padding: 10px 18px;
+  border-bottom: 1px solid #8b6740;
+  background: #33250d;
+  color: #fbd38d;
+  font-size: 12px;
+}
+.programPanel td {
+  max-width: 650px;
+  overflow-wrap: anywhere;
+}
+.programPanel td button {
+  margin: 3px;
+}
+.programTool {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line, #334155);
+}
+@media (max-width: 950px) {
+  .programColumns {
+    grid-template-columns: 1fr;
+  }
+  .programPanel {
+    padding: 12px;
+  }
+}

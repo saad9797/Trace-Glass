@@ -1,0 +1,18 @@
+{
+  "id": "32798715-cc26-4921-b6e6-a6cd4de2d0bd",
+  "created": "2026-11-11T17:23:21.165Z",
+  "source": "synthetic-example:Other tenant B",
+  "request": {
+    "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+    "method": "GET",
+    "headers": {
+      "authorization": "[REDACTED]"
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"demo\":true,\"tenant\":\"acme\",\"invoice\":42,\"total\":100}"
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}

@@ -1,0 +1,6 @@
+{
+  "created": "2026-11-11T17:23:21.169Z",
+  "hypothesis": "Access-control slice has the strongest direct evidence: an ID-bearing invoice route observed with two synthetic account labels. Verify tenant membership and expected denial before concluding anything.",
+  "evidence": "requests/287afdf9-e460-401b-8c11-1cb0b79b2b27.json and requests/32798715-cc26-4921-b6e6-a6cd4de2d0bd.json",
+  "status": "UNVERIFIED"
+}

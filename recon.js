@@ -68,6 +68,8 @@ function inScope(value, options) {
   try {
     const u = normalizeTarget(value),
       root = normalizeTarget(options.target);
+    if (options.programScope && !require("./lib/program-scope").decision(options.programScope, u.href).allowed)
+      return false;
     const host = u.hostname.toLowerCase(),
       base = root.hostname.toLowerCase();
     if (!(host === base || (options.subdomains && host.endsWith("." + base))))
@@ -122,7 +124,7 @@ function optionsFrom(input) {
     sourceSession: input.sourceSession || null,
   };
 }
-function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns }) {
+function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns, scopeGuard = () => {}, programForSession = () => null, scopePolicy = () => null }) {
   db.exec(
     `CREATE TABLE IF NOT EXISTS recon_jobs(id TEXT PRIMARY KEY,session TEXT,name TEXT,created TEXT,updated TEXT,status TEXT,options TEXT,stages TEXT,logs TEXT,requests INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS recon_records(id INTEGER PRIMARY KEY,job TEXT,category TEXT,key TEXT,title TEXT,data TEXT,artifact TEXT,UNIQUE(job,category,key)); CREATE INDEX IF NOT EXISTS recon_job_category ON recon_records(job,category); CREATE TABLE IF NOT EXISTS recon_blobs(hash TEXT PRIMARY KEY,body BLOB);`,
   );
@@ -556,6 +558,9 @@ function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns }) {
         } catch {}
   }
   async function execute(job, options, controller) {
+    const program = programForSession(getJob(job).session);
+    if (program) options.programScope = scopePolicy(program);
+    scopeGuard(options.target, { target: program, active: false, automation: true });
     const root = normalizeTarget(options.target),
       hosts = new Set([root.hostname]);
     let count = 0,
@@ -571,6 +576,7 @@ function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns }) {
       let response;
       for (let redirects = 0; redirects < 6; redirects++) {
         check();
+        scopeGuard(url.href, { target: program, active: true, automation: true, method });
         if (count >= options.maxRequests) throw Error("Request budget reached");
         const wait = nextRequest - Date.now();
         if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -1003,6 +1009,7 @@ function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns }) {
         let errors = 0;
         for (const host of scopedHosts) {
           check();
+          scopeGuard(new URL(options.target).protocol + "//" + host + (new URL(options.target).port ? ":" + new URL(options.target).port : "") + "/", { target: program, active: false, automation: true });
           if (net.isIP(host)) {
             report("infrastructure", host, host, {
               source: "target",
@@ -1459,6 +1466,7 @@ function mountRecon(app, { db, W, externalFetch = fetch, dnsResolver = dns }) {
       }
       assertSession(session);
       const options = optionsFrom(req.body);
+      scopeGuard(options.target, { target: programForSession(session), active: options.modules.some(x => ["probe", "crawl", "paths", "graphql"].includes(x)), automation: true });
       const job = newJob(
         options,
         session,

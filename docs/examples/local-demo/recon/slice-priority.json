@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "Heuristic priorities, not vulnerability verdicts",
+  "slices": [
+    {
+      "slice": "access-control",
+      "score": 10,
+      "invariant": "A principal can access only explicitly authorized objects and tenant data.",
+      "status": "UNVERIFIED",
+      "evidence": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+          "method": "GET",
+          "requestFile": "requests/32798715-cc26-4921-b6e6-a6cd4de2d0bd.json",
+          "source": "synthetic-example:Other tenant B"
+        }
+      ],
+      "reason": "Observed route/parameter signals; score = base risk + capped evidence count + auth evidence."
+    },
+    {
+      "slice": "authentication-session",
+      "score": 9,
+      "invariant": "Identity, session rotation, logout and recovery are enforced server-side.",
+      "status": "UNVERIFIED",
+      "evidence": [
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:8088/login",
+          "method": "GET",
+          "source": "synthetic-example"
+        }
+      ],
+      "reason": "Observed route/parameter signals; score = base risk + capped evidence count + auth evidence."
+    },
+    {
+      "slice": "file-upload",
+      "score": 8,
+      "invariant": "Untrusted file content, names and paths cannot cross execution or storage boundaries.",
+      "status": "UNVERIFIED",
+      "evidence": [
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:8088/upload",
+          "method": "GET",
+          "source": "synthetic-example"
+        }
+      ],
+      "reason": "Observed route/parameter signals; score = base risk + capped evidence count + auth evidence."
+    },
+    {
+      "slice": "request-parsing",
+      "score": 8,
+      "invariant": "Parsing, field authorization and outbound destinations agree across trust boundaries.",
+      "status": "UNVERIFIED",
+      "evidence": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+          "method": "GET",
+          "requestFile": "requests/32798715-cc26-4921-b6e6-a6cd4de2d0bd.json",
+          "source": "synthetic-example:Other tenant B"
+        }
+      ],
+      "reason": "Observed route/parameter signals; score = base risk + capped evidence count + auth evidence."
+    },
+    {
+      "slice": "business-logic",
+      "score": 0,
+      "invariant": "Authorization and business state transitions are atomic and preserve balances and ownership.",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "reason": "No supporting observation; not proof of absence."
+    },
+    {
+      "slice": "cryptography",
+      "score": 0,
+      "invariant": "Keys, algorithms, audiences, integrity and expiry are validated by the relying party.",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "reason": "No supporting observation; not proof of absence."
+    }
+  ]
+}

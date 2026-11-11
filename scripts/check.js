@@ -14,7 +14,7 @@ function walk(dir) {
 }
 for (const file of fs.readdirSync(root))
   if (file.endsWith(".js")) files.push(file);
-for (const dir of ["public", "scripts", "tests"]) walk(dir);
+for (const dir of ["public", "scripts", "tests", "lib"]) walk(dir);
 let failed = false;
 for (const file of files) {
   const result = spawnSync(

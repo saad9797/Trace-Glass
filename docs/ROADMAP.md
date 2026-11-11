@@ -18,6 +18,8 @@ Hosted CI must be observed after pushing; configured jobs are not evidence of pa
 
 ## Next milestones (planned, not implemented)
 
+Update 2026-11-11: program workspaces, conservative reviewed scope, managed recon, a local demo, deterministic threat models, candidate drafts and focused review helpers have now shipped. See [the feature analysis](FEATURE_ANALYSIS.md), [workflow guide](PROGRAM_WORKSPACES.md) and [changelog](../CHANGELOG.md). The milestones below remain the original broader roadmap; shipped subsets do not imply their full acceptance criteria have been completed.
+
 Effort ranges are planning estimates, not delivery promises. Complete each milestone before expanding scope.
 
 ### 1. Beginner workflow and reproducible demo (2?4 days)

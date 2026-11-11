@@ -70,6 +70,14 @@ See [the practical roadmap](docs/ROADMAP.md), [contributing](CONTRIBUTING.md), [
 
 ## Features
 
+### Program scope, recon toolchain and agent-readable evidence
+
+Open **Recon → Program workspace · Scope & Tools** to preserve a program's verbatim rules, review explicit scope, select safe limits and run a managed pipeline. It creates `scope.md`, `recon/`, `requests/`, `notes/`, `findings/` and `THREAT_MODEL.md` under private `data/targets/`. New helpers include two-account read-only comparisons, bounded replay batches and offline JSON/Base64/URL/JWT inspection. No paid service or AI API key is required.
+
+Read the [complete workflow, scope boundaries and API guide](docs/PROGRAM_WORKSPACES.md), [research and feature matrix](docs/FEATURE_ANALYSIS.md), [threat-model template](THREAT_MODEL.md) and [changelog](CHANGELOG.md). Run `npm run demo` in a second terminal for a synthetic loopback target. Unselected/unbound legacy sessions warn that no program policy is enforced. Managed redirects pause for guarded navigation; HTTPS CLI stages require whole-origin grants. Original legacy exports still contain raw evidence and may include credentials.
+
+The [validation record](docs/VALIDATION.md) distinguishes local passes, mocked adapters and unverified platform/tool coverage. A complete [synthetic artifact example](docs/examples/local-demo/README.md) is included for review.
+
 - Persistent SQLite capture history and separate browser profiles per session.
 - Live HTTP history, method/status/URL filters, and case insensitive literal search across URLs, request and response headers, and textual bodies. Filters combine dynamically; `%` and `_` are literal search characters.
 - Request/response inspector, in-panel highlighting, copy, and original response body downloads. Page sizes of 200 keep the table responsive.

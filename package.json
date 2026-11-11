@@ -11,7 +11,10 @@
     "doctor": "node scripts/doctor.js",
     "check": "node scripts/check.js",
     "release:check": "node scripts/release-check.js",
-    "test:unit": "node --test tests/runtime.test.js"
+    "test:unit": "node --test tests/runtime.test.js tests/release.test.js tests/programs.test.js",
+    "test:programs": "node --test tests/programs.test.js tests/program-integration.test.js",
+    "demo": "node scripts/demo-target.js",
+    "demo:artifacts": "node scripts/generate-demo-artifacts.js"
   },
   "keywords": [
     "http",

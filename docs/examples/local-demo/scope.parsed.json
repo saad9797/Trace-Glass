@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "policy": [
+      "Read-only testing of synthetic data only."
+    ],
+    "in": [
+      "http://127.0.0.1:8088"
+    ],
+    "out": [
+      "http://127.0.0.1:8088/denied"
+    ]
+  },
+  "include": [
+    {
+      "raw": "http://127.0.0.1:8088",
+      "host": "127.0.0.1",
+      "wildcard": false,
+      "protocol": "http:",
+      "port": "8088",
+      "path": "/"
+    }
+  ],
+  "exclude": [
+    {
+      "raw": "http://127.0.0.1:8088/denied",
+      "host": "127.0.0.1",
+      "wildcard": false,
+      "protocol": "http:",
+      "port": "8088",
+      "path": "/denied"
+    }
+  ],
+  "warnings": [],
+  "reviewed": true,
+  "activeAllowed": true,
+  "readOnly": true,
+  "automationProhibited": false
+}

@@ -1,0 +1,19 @@
+GET http://127.0.0.1:8088/api/tenants/acme/invoices/42
+{
+  "id": "287afdf9-e460-401b-8c11-1cb0b79b2b27",
+  "created": "2026-11-11T17:23:21.161Z",
+  "source": "synthetic-example:Owner A",
+  "request": {
+    "url": "http://127.0.0.1:8088/api/tenants/acme/invoices/42",
+    "method": "GET",
+    "headers": {
+      "authorization": "[REDACTED]"
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"demo\":true,\"tenant\":\"acme\",\"invoice\":42,\"total\":100}"
+  },
+  "redaction": "Headers, structured credential fields and common token patterns masked; inspect all content before sharing. Body preview is capped at 64 KiB."
+}
