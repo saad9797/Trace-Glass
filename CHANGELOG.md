@@ -1,11 +1,13 @@
 # Changelog
 
-## Workspace usability — 2026-11-12
+## Unreleased — Auto Recon
 
-- Grouped sidebar navigation, contextual workspace headings and task guidance, compact capture statistics and a getting-started guide.
-- Consistent dark surfaces, readable system typography without external font requests, clear active tools, improved form spacing, OOB setup steps and scoped-program setup shortcut.
-- Responsive mobile navigation/forms, keyboard navigation and skip link, visible focus states, reduced-motion support and less intrusive notifications.
-- Browser regression coverage checks workspace switching, selected states, keyboard focus, guide navigation and mobile horizontal overflow; existing testing workflows remain intact.
+### Added
+
+- Auto Recon: one command (`npm run recon -- <domain> --authorized`) or one tab that runs passive subdomain discovery, archive history, DNS resolution, HTTP probing, crawling, exposure/API checks, JavaScript analysis, takeover and cloud-storage checks, prioritisation and screenshots, then writes a numbered, browsable ZIP with a `00-START-HERE.md`. See docs/AUTORECON.md.
+- Page-signal prioritisation: passive landing-page evidence (login, SSO, upload, debug/verbose errors, secret candidates, TLS state, cookie and CORS handling, non-standard ports) feeds the host ranking with per-group caps, and debug pages, stack traces and secret candidates are reported as findings.
+- `--header` / UI field for programs that require an identifying request header; sent only to in-scope hosts.
+- Scope and safety controls: explicit authorization for active stages, per-host scope enforcement including redirects and connection-time DNS validation, private-address blocking, request/time budgets, resumable checkpoints and partial archives on Ctrl+C or time limit.
 
 ## Unreleased continuation — 2026-11-12
 

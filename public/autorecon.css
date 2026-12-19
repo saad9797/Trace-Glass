@@ -1,0 +1,110 @@
+.arCard {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #11181b;
+  padding: 20px 22px;
+  margin: 0 0 16px;
+  max-width: 900px;
+}
+.arCard label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0 6px;
+}
+.arCard input[type="text"],
+.arCard input:not([type]),
+.arCard input[type="number"],
+.arCard textarea,
+.arCard select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.arCard .arAuth {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: inherit;
+  margin: 16px 0;
+  line-height: 1.5;
+}
+.arCard .arAuth input {
+  margin-top: 3px;
+}
+.arMore summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+.arRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.arActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.arHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.arHead progress {
+  flex: 1;
+  min-width: 120px;
+}
+.arStages {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 14px;
+  font-size: 12px;
+}
+.arStages li {
+  color: var(--muted);
+}
+.arStages li.running {
+  color: var(--mint);
+}
+.arStages li.done::before {
+  content: "✓ ";
+}
+.arStages li.running::before {
+  content: "● ";
+}
+.arStages li.failed {
+  color: #e08a8a;
+}
+#arLog {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 11px;
+}
+.arTop {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.arTop td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.arArchives {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.arArchives li {
+  padding: 5px 0;
+}

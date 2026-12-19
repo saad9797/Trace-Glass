@@ -89,6 +89,10 @@ async function refresh() {
       if (typeof refreshAdvanced === "function") await refreshAdvanced();
       return;
     }
+    if (tab === "autorecon") {
+      if (typeof refreshAutoRecon === "function") await refreshAutoRecon();
+      return;
+    }
     if (tab === "handoff") {
       if (typeof refreshHandoff === "function") await refreshHandoff();
       return;
@@ -218,6 +222,10 @@ document.querySelectorAll("[data-tab]").forEach(
           "Recon & scope",
           "Define your authorized scope, collect evidence and organize finding drafts.",
         ],
+        autorecon: [
+          "Auto Recon",
+          "Enter a domain. Get a ZIP with subdomains, live hosts, screenshots, URLs, JavaScript findings, APIs and a priority list.",
+        ],
         handoff: [
           "Handoff Package",
           "Prepare captured evidence and context for a focused review.",
@@ -244,6 +252,7 @@ document.querySelectorAll("[data-tab]").forEach(
       $("interceptView").hidden = tab !== "intercept";
       $("repeaterView").hidden = tab !== "repeater";
       $("reconView").hidden = tab !== "recon";
+      $("autoreconView").hidden = tab !== "autorecon";
       $("handoffView").hidden = tab !== "handoff";
       $("advancedView").hidden = !["race", "advanced"].includes(tab);
       $("exportFormat").value = tab === "scripts" ? "zip" : "har";

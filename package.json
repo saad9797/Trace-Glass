@@ -17,7 +17,9 @@
     "demo:artifacts": "node scripts/generate-demo-artifacts.js",
     "oob:server": "node scripts/oob-server.js",
     "demo:advanced": "node scripts/advanced-demo.js",
-    "test:advanced": "node --test tests/advanced.test.js tests/advanced-integration.test.js"
+    "test:advanced": "node --test tests/advanced.test.js tests/advanced-integration.test.js",
+    "recon": "node scripts/recon.js",
+    "test:autorecon": "node --test tests/autorecon.test.js"
   },
   "keywords": [
     "http",
@@ -33,7 +35,7 @@
     "acorn": "^8.19.0",
     "acorn-loose": "^8.5.2",
     "archiver": "^8.0.0",
-    "better-sqlite3": "^13.0.3",
+    "better-sqlite3": "^11.10.0",
     "cheerio": "^1.2.0",
     "express": "^5.3.0",
     "playwright": "^1.65.0",

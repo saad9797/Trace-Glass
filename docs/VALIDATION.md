@@ -1,11 +1,5 @@
 # Validation record
 
-## Workspace UI validation — 2026-11-12
-
-- All 36 tests passed (0 failed/skipped); all 55 JavaScript files parsed. Release metadata/path checks passed with 192 publishable paths.
-- Existing browser integration now also checks grouped navigation, contextual headings, active-page and active-tool accessibility state, keyboard focus movement, capture-stat visibility, getting-started navigation, and no horizontal overflow at a 390px mobile viewport.
-- Desktop and mobile screenshots were visually reviewed (`test-results/advanced-race.png`, `test-results/workspace-mobile.png`, ignored local artifacts). The redesigned shell preserves existing control IDs and backend workflows. External font loading was removed in favor of local system fonts.
-
 ## Continuation validation — 2026-11-12
 
 Baseline: `fa0ef29`. The earlier record below describes the first pass; this section supersedes its feature and test totals.
@@ -69,3 +63,10 @@ The old capture, interception, Repeater, exports, fingerprinting, recon, source 
 - New helpers are not a broad active vulnerability scanner, raw HTTP transport, race engine, gRPC/WebSocket message editor, cryptographic verifier or definitive authorization checker.
 - Legacy unselected/unbound operation remains available with an explicit warning. HTTPS CLI tunnels enforce whole-origin grants and connection budgets, not decrypted path rules or exact HTTP message counts.
 - Masking is heuristic, not a certification that arbitrary evidence is safe to publish. Legacy raw captures/exports and verbatim scope text retain their established behavior.
+
+## Auto Recon
+
+- `tests/autorecon.test.js` (15 tests, including page-signal scoring/caps and request-header handling verified end to end: every request to the fixture, including screenshot traffic, carried the header and the archive stored only its name) covers scope rules, private-address blocking, source parsing, JavaScript/secret/bucket analysis, API spec parsing, takeover fingerprint evidence rules, APK string scan, authorization downgrade, a passive-only run that sends no request to the target, a full pipeline run against a local fixture server with an injected DNS backend (hosts, exposures, secrets, API, takeover, Chromium screenshots, ZIP and manifest, no checkpoint data in the archive), a stopped run that still writes a complete archive, and the UI routes (validation, single job, cancel, archive download restricted to known names).
+- A live passive-only run against `example.com` exercised the public sources. HackerTarget, CertSpotter, RapidDNS, urlscan, crt.sh and subfinder responded; Wayback was slow; Common Crawl's index returned HTTP 504 and was reported as a failed source without stopping the run.
+- Active stages have been verified only against local fixtures. No active run against a third-party target was made during development.
+- Not claimed: coverage equal to a dedicated tool chain (subfinder with all provider keys, katana, nuclei); takeover and exposure output are candidates that need manual confirmation.

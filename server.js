@@ -123,7 +123,7 @@ const interceptor = require("./workbench").mountWorkbench(app, {
   },
 });
 app.use((req, res, next) => {
-  if (programs.halted && req.method === "POST" && ["/api/recon/import-source", "/api/recon/start", "/api/launch", "/api/httpx"].includes(req.path))
+  if (programs.halted && req.method === "POST" && ["/api/recon/import-source", "/api/recon/start", "/api/launch", "/api/httpx", "/api/autorecon/start"].includes(req.path))
     return res.status(400).json({ error: "Global kill switch is engaged" });
   next();
 });
@@ -613,6 +613,7 @@ const recon = require("./recon").mountRecon(app, { db, W, scopeGuard: programs.g
   programForSession: (session) => programs.store.forSession(session)?.id,
   scopePolicy: (id) => programs.store.get(id).scope });
 const handoff = require("./handoff").mountHandoff(app, { db });
+const autorecon = require("./lib/autorecon/server").mountAutoRecon(app, { root: path.join(__dirname, "data", "autorecon"), isHalted: () => programs.halted });
 app.use((err, req, res, next) => {
   console.error(err.message);
   if (!res.headersSent) res.status(400).json({ error: err.message });
@@ -628,6 +629,7 @@ const server = app.listen(port, "127.0.0.1", (error) => {
 });
 process.on("SIGINT", async () => {
   await programs.shutdown();
+  await autorecon.stop();
   for (const task of recon.running.values())
     task.controller.abort(Error("Server shutting down"));
   await Promise.allSettled([...recon.running.values()].map((t) => t.promise));
