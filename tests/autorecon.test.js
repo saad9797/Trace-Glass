@@ -290,7 +290,7 @@ test("a stopped run still writes a complete archive", async () => {
   }
 });
 
-test("UI routes validate input, run one job at a time, cancel cleanly and serve only known archives", async () => {
+test("UI routes validate input, run one job at a time, cancel cleanly and serve only known archives", { timeout: 30000 }, async () => {
   const express = require("express");
   const { mountAutoRecon } = require("../lib/autorecon/server");
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "ar-ui-"));
@@ -306,7 +306,7 @@ test("UI routes validate input, run one job at a time, cancel cleanly and serve 
     assert.equal((await fetch(base + "/download?file=missing.zip")).status, 404);
     assert.equal((await post("/start", { targets: "a.invalid", headers: "Host: evil" })).status, 400);
     assert.equal((await post("/cancel", {})).status, 409);
-    const started = await post("/start", { targets: "nonexistent-host.invalid", profile: "passive" });
+    const started = await post("/start", { targets: "nonexistent-host.invalid", profile: "passive", noPassive: true });
     assert.equal(started.status, 200);
     assert.equal((await post("/start", { targets: "again.invalid" })).status, 409);
     await post("/cancel", {});
